@@ -25,11 +25,13 @@ for (const { slug, title } of projects) {
     for (const source of await sources.all()) {
       await expect(source).toHaveAttribute("href", /^https:\/\/github\.com\/Michael-Blake-Donaldson\/[^/]+\/blob\/[0-9a-f]{40}\//);
     }
+    await expect(page.getByRole("main").getByRole("img")).toHaveCount(slug === "raidbase" ? 2 : 1);
     if (slug === "raidbase") {
-      await expect(page.getByText(/verified application screenshot is unavailable/)).toBeVisible();
-      await expect(page.getByRole("main").getByRole("img")).toHaveCount(0);
-    } else {
-      await expect(page.getByRole("main").getByRole("img")).toHaveCount(1);
+      const pendingCapture = page.getByRole("img", { name: /Application pending status/ });
+      await pendingCapture.scrollIntoViewIfNeeded();
+      await expect.poll(() => pendingCapture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+      await expect(page.getByRole("link", { name: "Application card at the capture revision" }))
+        .toHaveAttribute("href", /\/blob\/820f35b046bf23708cb51c0f5612563d3fab9e74\//);
     }
 
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();

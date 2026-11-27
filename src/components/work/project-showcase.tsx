@@ -37,11 +37,8 @@ export function ProjectShowcase({ project }: { project: Project }) {
           </div>
         </div>
         <div className="project-visual">
-          {project.media.kind === "capture" ? (
-            <MediaFigure capture={project.media} projectTitle={project.title} sizes={imageSizes[project.slug]} />
-          ) : (
-            <RaidBaseArtwork caption={project.media.caption} />
-          )}
+          {project.slug === "raidbase" && <RaidBaseArtwork caption="Original portfolio artwork for RaidBase." />}
+          <MediaFigure capture={project.media} projectTitle={project.title} sizes={imageSizes[project.slug]} />
           {project.slug === "aris" && <RouteIllustration />}
         </div>
       </div>

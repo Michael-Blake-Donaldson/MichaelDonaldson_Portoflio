@@ -175,12 +175,17 @@
 
 .project-feature-raidbase h3 { font-size: clamp(2.85rem, 6.2vw, 6.6rem); }
 
+.project-feature-raidbase .project-visual {
+  display: grid;
+  gap: clamp(1.2rem, 3vw, 2rem);
+}
+
 .raid-poster {
   display: grid;
   align-content: center;
   justify-items: center;
   gap: 0.25rem;
-  min-height: clamp(12rem, 36vw, 31rem);
+  min-height: clamp(11rem, 24vw, 22rem);
   padding: 2.25rem 0.6rem;
   border: var(--rule);
   background: repeating-linear-gradient(-38deg, var(--color-ink) 0 2px, transparent 2px 11px), var(--color-coral);

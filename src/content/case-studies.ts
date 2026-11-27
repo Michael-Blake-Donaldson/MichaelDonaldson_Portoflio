@@ -131,11 +131,11 @@ export const caseStudies = {
       ],
     },
     testing: {
-      paragraphs: ["The checked-in Playwright smoke tests cover visible LFG filters and listings, the squads page, profile badges, and authentication entry forms. The smoke file exercises rendered entry points."],
+      paragraphs: ["The checked-in Playwright smoke tests cover visible LFG filters and listings, the squads page, profile badges, and authentication entry forms.", "For the portfolio capture, a seeded account submitted a join request through the LFG board. The application endpoint returned HTTP 201 and the listing changed to Application pending."],
       sources: [{ label: "Playwright smoke tests", path: "tests/e2e/smoke.spec.ts" }],
     },
     limitations: {
-      paragraphs: ["The README describes the project as alpha and lists a complete OpenAPI specification as outstanding. The documented browser guide check clears cookies to avoid persisted state from earlier visits. A verified application screenshot is unavailable for this portfolio."],
+      paragraphs: ["The README describes the project as alpha and lists a complete OpenAPI specification as outstanding. The documented browser guide check clears cookies to avoid persisted state from earlier visits. The local capture shows the workflow through submission and the resulting pending state."],
       sources: [{ label: "Known issues and open work", path: "README.md#known-issues--workarounds" }],
     },
   },

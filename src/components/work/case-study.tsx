@@ -55,13 +55,14 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
           <h2 id="problem">The problem</h2>
           <p>{study.problem}</p>
         </section>
-        {project.media.kind === "capture" && (
+        {[project.media, ...(project.additionalCaptures ?? [])].map((capture) => (
           <MediaFigure
-            capture={project.media}
+            key={capture.path}
+            capture={capture}
             projectTitle={project.title}
             sizes="(max-width: 800px) 90vw, 800px"
           />
-        )}
+        ))}
         <section aria-labelledby="architecture">
           <h2 id="architecture">Architecture</h2>
           <TechnicalDiagram steps={study.architecture.steps} />

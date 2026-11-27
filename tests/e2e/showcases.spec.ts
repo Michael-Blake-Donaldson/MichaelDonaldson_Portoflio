@@ -2,7 +2,12 @@ import { expect, test } from "@playwright/test";
 
 test("serves real responsive captures with visible provenance", async ({ page }) => {
   await page.goto("/#work");
-  for (const title of ["ARIS", "ORBIT", "DRASTIC"]) {
+  for (const [title, filename, source] of [
+    ["ARIS", "aris", "ARIS screenshot source"],
+    ["ORBIT", "orbit", "ORBIT screenshot source"],
+    ["RaidBase", "raidbase-lfg", "LFG board at the capture revision"],
+    ["DRASTIC", "drastic", "DRASTIC screenshot source"],
+  ]) {
     const feature = page.getByRole("article", { name: title });
     const capture = feature.getByRole("img");
     await capture.scrollIntoViewIfNeeded();
@@ -12,14 +17,14 @@ test("serves real responsive captures with visible provenance", async ({ page })
     await expect(capture).toHaveAttribute("height", /^[1-9]\d+$/);
     await expect.poll(() => capture.evaluate((element: HTMLImageElement) => element.naturalWidth)).toBeGreaterThan(0);
     await expect.poll(() => capture.evaluate((element: HTMLImageElement) => element.currentSrc))
-      .toMatch(new RegExp(`/work/${title.toLowerCase()}-\\d+\\.webp$`));
-    await expect(feature.getByRole("link", { name: `${title} screenshot source` }))
+      .toMatch(new RegExp(`/work/${filename}-\\d+\\.webp$`));
+    await expect(feature.getByRole("link", { name: source }))
       .toHaveAttribute("href", /\/blob\/[a-f\d]{40}\//);
   }
 
   const raidbase = page.getByRole("article", { name: "RaidBase" });
-  await expect(raidbase.getByText("Original portfolio artwork. A verified RaidBase screenshot is unavailable.")).toBeVisible();
-  await expect(raidbase.getByRole("img")).toHaveCount(0);
+  await expect(raidbase.getByText("Original portfolio artwork for RaidBase.")).toBeVisible();
+  await expect(raidbase.getByText(/captured locally with seeded demo data/)).toBeVisible();
 });
 
 test("keeps the illustrated route keyboard-operable and motion-free", async ({ page }) => {

@@ -1,10 +1,8 @@
-import type { ProjectMedia } from "@/content/projects";
+import type { ProjectCapture } from "@/content/projects";
 import "./media-figure.css";
 
-type Capture = Extract<ProjectMedia, { kind: "capture" }>;
-
 export function MediaFigure({ capture, projectTitle, sizes }: {
-  capture: Capture;
+  capture: ProjectCapture;
   projectTitle: string;
   sizes: string;
 }) {
@@ -28,7 +26,7 @@ export function MediaFigure({ capture, projectTitle, sizes }: {
       <figcaption>
         <p>{capture.caption}</p>
         <a className="inline-link" href={capture.source}>
-          {projectTitle} screenshot source
+          {capture.sourceLabel ?? `${projectTitle} screenshot source`}
         </a>
       </figcaption>
     </figure>

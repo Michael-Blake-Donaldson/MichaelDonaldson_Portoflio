@@ -1,17 +1,15 @@
 type WebpPath = `/work/${string}.webp`;
 
-export type ProjectMedia =
-  | {
-      kind: "capture";
-      path: WebpPath;
-      variants: readonly { path: WebpPath; width: number }[];
-      width: number;
-      height: number;
-      alt: string;
-      caption: string;
-      source: `https://github.com/${string}`;
-    }
-  | { kind: "illustration"; caption: string };
+export type ProjectCapture = {
+  path: WebpPath;
+  variants: readonly { path: WebpPath; width: number }[];
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+  source: `https://github.com/${string}`;
+  sourceLabel?: string;
+};
 
 export type Project = {
   slug: "aris" | "orbit" | "raidbase" | "drastic";
@@ -20,7 +18,8 @@ export type Project = {
   summary: string;
   stack: readonly string[];
   repository: `https://github.com/${string}`;
-  media: ProjectMedia;
+  media: ProjectCapture;
+  additionalCaptures?: readonly ProjectCapture[];
 };
 
 export const selectedProjects = [
@@ -32,7 +31,6 @@ export const selectedProjects = [
     stack: ["C++20", "Robotics", "Simulated RFID"],
     repository: "https://github.com/Michael-Blake-Donaldson/ARIS---Autonomous-Retail-Inventory-System",
     media: {
-      kind: "capture",
       path: "/work/aris-1280.webp",
       variants: [{ path: "/work/aris-640.webp", width: 640 }],
       width: 1280,
@@ -50,7 +48,6 @@ export const selectedProjects = [
     stack: ["Python", "Java", "Orbital mechanics"],
     repository: "https://github.com/Michael-Blake-Donaldson/ORBIT",
     media: {
-      kind: "capture",
       path: "/work/orbit-1265.webp",
       variants: [{ path: "/work/orbit-640.webp", width: 640 }],
       width: 1265,
@@ -68,9 +65,28 @@ export const selectedProjects = [
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
     repository: "https://github.com/Michael-Blake-Donaldson/RaidBase",
     media: {
-      kind: "illustration",
-      caption: "Original portfolio artwork. A verified RaidBase screenshot is unavailable.",
+      path: "/work/raidbase-lfg-1440.webp",
+      variants: [
+        { path: "/work/raidbase-lfg-720.webp", width: 720 },
+        { path: "/work/raidbase-lfg-1080.webp", width: 1080 },
+      ],
+      width: 1440,
+      height: 900,
+      alt: "RaidBase looking-for-group board with two listings showing roles, ranks, schedules, and Apply to join buttons.",
+      caption: "RaidBase’s looking-for-group board, captured locally with seeded demo data.",
+      source: "https://github.com/Michael-Blake-Donaldson/RaidBase/blob/820f35b046bf23708cb51c0f5612563d3fab9e74/src/app/lfg/page.tsx",
+      sourceLabel: "LFG board at the capture revision",
     },
+    additionalCaptures: [{
+      path: "/work/raidbase-application-866.webp",
+      variants: [{ path: "/work/raidbase-application-640.webp", width: 640 }],
+      width: 866,
+      height: 219,
+      alt: "A Valorant listing with an Application pending status and Withdraw control after the user applies.",
+      caption: "The listing switches to Application pending after a seeded player submits a join request.",
+      source: "https://github.com/Michael-Blake-Donaldson/RaidBase/blob/820f35b046bf23708cb51c0f5612563d3fab9e74/src/components/raidbase/lfg-card-container.tsx",
+      sourceLabel: "Application card at the capture revision",
+    }],
   },
   {
     slug: "drastic",
@@ -80,7 +96,6 @@ export const selectedProjects = [
     stack: ["Python", "PySide6", "SQLite"],
     repository: "https://github.com/Michael-Blake-Donaldson/Drastic",
     media: {
-      kind: "capture",
       path: "/work/drastic-1919.webp",
       variants: [
         { path: "/work/drastic-640.webp", width: 640 },
