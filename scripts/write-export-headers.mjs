@@ -18,11 +18,10 @@ for (const page of pages) {
 
 if (!hashes.size) throw new Error("The static export has no inline bootstrap scripts to authorize.");
 
-const policy = [
+const directives = [
   "default-src 'none'",
   "base-uri 'none'",
   "object-src 'none'",
-  "frame-ancestors 'none'",
   "form-action 'self'",
   "connect-src 'self'",
   "img-src 'self'",
@@ -32,11 +31,21 @@ const policy = [
   "style-src-attr 'none'",
   `script-src 'self' ${[...hashes].sort().join(" ")}`,
   "script-src-attr 'none'",
-].join("; ");
+];
 
-const cspLine = `  Content-Security-Policy: ${policy}`;
+const cspLine = `  Content-Security-Policy: ${[...directives, "frame-ancestors 'none'"].join("; ")}`;
 if (cspLine.length > 2000) {
   throw new Error("The CSP line exceeds the static host's 2,000-character header rule limit.");
+}
+
+// Some static hosts serve the _headers file without applying it to responses.
+const metaPolicy = `<meta http-equiv="Content-Security-Policy" content="${directives.join("; ")}">`;
+for (const page of pages) {
+  const filename = join(page.parentPath, page.name);
+  const html = await readFile(filename, "utf8");
+  const head = /<head\b[^>]*>/i;
+  if (!head.test(html)) throw new Error(`No document head in ${page.name}.`);
+  await writeFile(filename, html.replace(head, (tag) => tag + metaPolicy));
 }
 
 await writeFile(join(root, "_headers"), [

@@ -49,6 +49,22 @@ test("hydration, case navigation, and lazy demos run under an enforced CSP", asy
   expect(violations).toEqual([]);
 });
 
+test("the document enforces its CSP on hosts that omit the HTTP policy", async ({ page }) => {
+  await page.route("**/playground/", async (route) => {
+    const response = await route.fetch();
+    const headers = response.headers();
+    delete headers["content-security-policy"];
+    await route.fulfill({ response, headers });
+  });
+  const response = await page.goto("/playground/");
+  expect(response?.headers()["content-security-policy"]).toBeUndefined();
+  const policy = page.locator('head meta[http-equiv="Content-Security-Policy"]');
+  await expect(policy).toHaveAttribute("content", /script-src 'self' 'sha256-/);
+  await page.getByRole("button", { name: "Launch trajectory explorer" }).click();
+  await page.getByRole("button", { name: "Next sample" }).click();
+  await expect(page.getByRole("status")).toContainText("Sample 1 of 120");
+});
+
 test("case-study entrance motion honors the user preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/work/aris/");
