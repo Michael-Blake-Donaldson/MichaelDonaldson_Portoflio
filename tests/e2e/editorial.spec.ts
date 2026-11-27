@@ -1,0 +1,77 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const projects = [
+  { slug: "aris", title: "ARIS" },
+  { slug: "orbit", title: "ORBIT" },
+  { slug: "raidbase", title: "RaidBase" },
+  { slug: "drastic", title: "DRASTIC" },
+];
+
+for (const { slug, title } of projects) {
+  test(`${title} case study presents verified evidence and readable architecture`, async ({ page }) => {
+    await page.goto("/#work");
+    await page.getByRole("link", { name: `${title} case study` }).click();
+    await expect(page).toHaveURL(new RegExp(`/work/${slug}/$`));
+    await expect(page).toHaveTitle(`${title} case study · MBD / WORKS`);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    for (const section of ["The problem", "Architecture", "Engineering decisions", "Testing", "Limitations"]) {
+      await expect(page.getByRole("heading", { level: 2, name: section })).toBeVisible();
+    }
+    const diagram = page.getByRole("list", { name: "System data flow" });
+    await expect(diagram.getByRole("listitem")).toHaveCount(3);
+    const sources = page.getByRole("list", { name: "Source references" }).getByRole("link");
+    expect(await sources.count()).toBeGreaterThanOrEqual(5);
+    for (const source of await sources.all()) {
+      await expect(source).toHaveAttribute("href", /^https:\/\/github\.com\/Michael-Blake-Donaldson\/[^/]+\/blob\/[0-9a-f]{40}\//);
+    }
+    if (slug === "raidbase") {
+      await expect(page.getByText(/verified application screenshot is unavailable/)).toBeVisible();
+      await expect(page.getByRole("main").getByRole("img")).toHaveCount(0);
+    } else {
+      await expect(page.getByRole("main").getByRole("img")).toHaveCount(1);
+    }
+
+    const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(results.violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
+
+    await page.getByRole("link", { name: "Back to selected work" }).click();
+    await expect(page.getByRole("heading", { name: "Selected work" })).toBeInViewport();
+  });
+}
+
+test("provides About, Archive, and Contact through the primary navigation", async ({ page }) => {
+  await page.goto("/");
+  const navigation = page.getByRole("navigation", { name: "Main navigation" });
+  await navigation.getByRole("link", { name: "About" }).click();
+  await expect(page.getByRole("heading", { name: "Michael Blake Donaldson", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Creative practice" })).toBeVisible();
+  await navigation.getByRole("link", { name: "Archive" }).click();
+  for (const name of ["TradeU", "Flint & Fern", "ASTRA", "Ecosystem Simulator"]) {
+    await expect(page.getByRole("link", { name: `${name} repository README` }))
+      .toHaveAttribute("href", /\/blob\/[a-f0-9]{40}\/README\.md$/);
+  }
+  await navigation.getByRole("link", { name: "Contact" }).click();
+  await expect(page.getByRole("heading", { name: "Contact", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "GitHub profile" }))
+    .toHaveAttribute("href", "https://github.com/Michael-Blake-Donaldson");
+  await expect(page.getByText("Résumé pending.")).toBeVisible();
+});
+
+test.describe("static routes", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("loads case studies without client JavaScript and serves a real 404", async ({ page }) => {
+    await page.goto("/#work");
+    await page.getByRole("link", { name: "ORBIT case study" }).click();
+    await expect(page.getByRole("heading", { name: "ORBIT", level: 1 })).toBeVisible();
+    await expect(page.getByRole("list", { name: "System data flow" })).toBeVisible();
+
+    const response = await page.goto("/work/missing-project/");
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "Page not found", level: 1 })).toBeVisible();
+    await page.getByRole("link", { name: "Selected work" }).click();
+    await expect(page.getByRole("heading", { name: "Selected work" })).toBeInViewport();
+  });
+});

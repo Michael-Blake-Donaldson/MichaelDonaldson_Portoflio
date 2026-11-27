@@ -1,0 +1,77 @@
+import Link from "next/link";
+import type { CaseStudyContent } from "@/content/case-studies";
+import type { Project } from "@/content/projects";
+import { MediaFigure } from "./media-figure";
+import { TechnicalDiagram } from "./technical-diagram";
+import "./case-study.css";
+
+const sections = [
+  { key: "engineering", title: "Engineering decisions" },
+  { key: "testing", title: "Testing" },
+  { key: "limitations", title: "Limitations" },
+] as const;
+
+function SourceLinks({ base, sources }: {
+  base: string;
+  sources: CaseStudyContent["architecture"]["sources"];
+}) {
+  return (
+    <ul className="case-sources" role="list" aria-label="Source references">
+      {sources.map((source) => (
+        <li key={source.path}>
+          <a className="inline-link" href={`${base}/${source.path}`}>{source.label}</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function CaseStudy({ project, study }: { project: Project; study: CaseStudyContent }) {
+  const sourceBase = `${project.repository}/blob/${study.revision}`;
+
+  return (
+    <article className="case-study" data-project={project.slug}>
+      <header className="case-hero">
+        <div className="shell">
+          <Link className="inline-link" href="/#work">Selected work</Link>
+          <h1>{project.title}</h1>
+          <p className="case-subtitle">{project.subtitle}</p>
+          <a className="inline-link" href={project.repository}>Repository on GitHub</a>
+        </div>
+      </header>
+      <div className="shell case-body">
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>{study.problem}</p>
+        </section>
+        {project.media.kind === "capture" && (
+          <MediaFigure
+            capture={project.media}
+            projectTitle={project.title}
+            sizes="(max-width: 800px) 90vw, 800px"
+          />
+        )}
+        <section aria-labelledby="architecture">
+          <h2 id="architecture">Architecture</h2>
+          <TechnicalDiagram steps={study.architecture.steps} />
+          <SourceLinks base={sourceBase} sources={study.architecture.sources} />
+        </section>
+        {sections.map(({ key, title }) => (
+          <section key={key} aria-labelledby={key}>
+            <h2 id={key}>{title}</h2>
+            {study[key].paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <SourceLinks base={sourceBase} sources={study[key].sources} />
+          </section>
+        ))}
+        <div className="editorial-actions">
+          <Link className="button" href="/#work">Back to selected work</Link>
+          {(project.slug === "aris" || project.slug === "orbit") && (
+            <Link className="inline-link" href={`/playground/#${project.slug}-demo`} prefetch={false}>
+              Try the Playground demo
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}

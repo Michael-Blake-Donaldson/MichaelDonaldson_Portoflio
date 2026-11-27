@@ -1,0 +1,21 @@
+.project-figure { min-width: 0; }
+
+.project-capture {
+  display: block;
+  border: var(--rule);
+  background: var(--color-ink);
+}
+
+.project-capture img { display: block; width: 100%; height: auto; }
+
+.project-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1.25rem;
+  padding-block-start: 0.55rem;
+  font-size: 0.875rem;
+}
+
+.project-figure .inline-link { font-weight: 700; }
