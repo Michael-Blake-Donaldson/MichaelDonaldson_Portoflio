@@ -1,5 +1,6 @@
 export const profile = {
   name: "Michael Blake Donaldson",
   github: "https://github.com/Michael-Blake-Donaldson",
-  resume: null as `/${string}.pdf` | null,
+  resume: "https://michael-donaldson-portfolio.yvr5jjv8mk.chatgpt.site/MichaelDonaldson_TechResume.pdf",
+  email: "blake18465@gmail.com",
 };

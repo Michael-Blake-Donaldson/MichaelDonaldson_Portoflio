@@ -168,10 +168,9 @@ body {
 
 .button:hover { background: var(--color-ink); color: var(--color-paper); }
 
-.resume-status {
+.hero-actions .inline-link {
   background: var(--color-lemon);
-  font-size: 0.875rem;
-  font-weight: 630;
+  font-weight: 680;
 }
 
 .hero-artwork {

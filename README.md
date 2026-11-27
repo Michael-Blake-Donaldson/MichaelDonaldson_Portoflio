@@ -58,7 +58,7 @@ Use Next.js App Router, React, strict TypeScript, and Tailwind CSS. Pin a suppor
 | `/archive/` | Curated list of additional verified public work |
 | `/contact/` | Public GitHub profile and repository-specific contact guidance |
 
-The root layout owns metadata, landmarks, skip link, navigation, and footer. Use a dedicated 404, canonical metadata once the domain is approved, and a direct local PDF link when the approved résumé arrives. Contact uses an approved public address or profile link. Keep GitHub and the résumé entry point available on mobile without opening a menu. Until the PDF is supplied, use an honest availability label without a broken download link.
+The root layout owns metadata, landmarks, skip link, navigation, and footer. The site includes a dedicated 404, a direct link to the production résumé PDF, and the previously published contact address. GitHub and the résumé are visible on mobile without opening a menu.
 
 | Location | Responsibilities |
 | --- | --- |
@@ -68,7 +68,7 @@ The root layout owns metadata, landmarks, skip link, navigation, and footer. Use
 | `src/content/` | Author profile, project registry, case-study sections, and source references |
 | `src/features/playground/` | Route planner and orbit demo controls, test fixtures, and pure algorithms |
 | `src/lib/motion/` | Visibility and reduced-motion handling for optional enhancements |
-| `public/`, `tests/`, `.github/workflows/` | Local media and approved résumé, test suites, and CI |
+| `public/`, `tests/`, `.github/workflows/` | Local media, test suites, and CI |
 
 Use a typed registry with stable slugs, project name, repository URL, summary, technologies, theme, and a discriminated featured/archive entry. Featured entries require case-study content and source references. Each reference stores the pinned commit and file path. Media records distinguish screenshots, demonstrations, original illustrations, and missing media. Captures carry their source, dimensions, alt text, and caption. Case studies cover the problem, architecture, one or two engineering decisions, algorithms or data flow, test coverage evidenced by source, and known limitations. Render architecture diagrams with semantic HTML and CSS, with a linear textual description for small screens and assistive technology.
 
@@ -111,4 +111,4 @@ From Phase 2 onward, each increment ends with lint, strict type checking, applic
 - The static build generates `out/_headers` with `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a CSP that restricts framing and hashes inlined Next.js bootstrap code. Tests enforce the policy while navigating and running both demos. External links use ordinary same-tab navigation. [Next.js CSP guidance](https://nextjs.org/docs/app/guides/content-security-policy)
 - The validation workflow uses a locked install, dependency audit, ESLint, TypeScript, unit tests, production build, and Playwright against the export in desktop and mobile Chromium, Firefox, and WebKit. Automated accessibility scans and keyboard tests cover the primary routes and demo interactions.
 
-The approved résumé PDF, direct public contact channel, employment or education details, and hosting choice are open. About uses the verified project background and supplied creative interests. Contact links to the confirmed public GitHub profile.
+About uses the verified project background and supplied creative interests. Contact preserves the email address already published on the existing site. The résumé link points to the existing public PDF on the production domain, where the deployment retains it at its original path.

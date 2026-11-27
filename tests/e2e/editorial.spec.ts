@@ -56,7 +56,9 @@ test("provides About, Archive, and Contact through the primary navigation", asyn
   await expect(page.getByRole("heading", { name: "Contact", level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "GitHub profile" }))
     .toHaveAttribute("href", "https://github.com/Michael-Blake-Donaldson");
-  await expect(page.getByText("Résumé pending.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Email Michael" })).toHaveAttribute("href", /^mailto:/);
+  await expect(page.getByRole("link", { name: "Download résumé" }))
+    .toHaveAttribute("href", /\.chatgpt\.site\/MichaelDonaldson_TechResume\.pdf$/);
 });
 
 test.describe("static routes", () => {

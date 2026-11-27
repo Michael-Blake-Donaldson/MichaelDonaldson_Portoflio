@@ -15,11 +15,7 @@ export function Hero() {
           <p>Software engineering, autonomous systems, simulation, design, and creative experimentation.</p>
           <div className="hero-actions">
             <a className="button" href="#work">Selected work</a>
-            {profile.resume ? (
-              <a className="inline-link" href={profile.resume} download>Download résumé</a>
-            ) : (
-              <span className="resume-status">Résumé pending</span>
-            )}
+            <a className="inline-link" href={profile.resume} download>Download résumé</a>
           </div>
         </div>
       </div>

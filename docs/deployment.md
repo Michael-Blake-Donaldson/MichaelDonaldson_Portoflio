@@ -31,7 +31,7 @@ Cloudflare Pages is one compatible example. Configure Node 24, build command `np
 
 Keep HTML and its generated CSP together. The policy includes SHA-256 hashes for inline Next.js bootstrap scripts, denies framing and inline event handlers, and loads assets from the same origin. Hashed assets under `/_next/static/` use immutable caching. Exclude HTML from any post-build minification or script injection so its hashes remain valid. Check a direct load of `/work/orbit/` and an unknown URL, then launch both Playground demos and review the browser console for policy violations.
 
-Set the final domain’s canonical metadata after the domain is chosen. Place the approved résumé in `public/` and set its PDF path in `src/content/profile.ts`. Update the Contact page when a direct public channel is approved.
+The production Site retains the previously published résumé at `/MichaelDonaldson_TechResume.pdf` in its hosting source. The GitHub source links to that public URL. When moving to another domain, carry over the approved PDF and update the URL in `src/content/profile.ts`.
 
 ## Roll back
 
