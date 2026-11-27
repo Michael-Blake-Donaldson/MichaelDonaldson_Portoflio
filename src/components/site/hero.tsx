@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/content/profile";
 import { HeroArtwork } from "./hero-artwork";
 
@@ -18,6 +19,10 @@ export function Hero() {
             <a className="inline-link" href={profile.resume} download>Download résumé</a>
           </div>
         </div>
+        <ul className="hero-leads" role="list" aria-label="Start with these projects">
+          <li><Link className="inline-link" href="/work/aris/" prefetch={false}>Start with ARIS</Link></li>
+          <li><Link className="inline-link" href="/work/orbit/" prefetch={false}>Explore ORBIT</Link></li>
+        </ul>
       </div>
     </section>
   );

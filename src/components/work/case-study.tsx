@@ -40,6 +40,17 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
         </div>
       </header>
       <div className="shell case-body">
+        {study.lead && (
+          <section className="case-lead" aria-labelledby="case-contribution">
+            <h2 id="case-contribution">My contribution</h2>
+            <p>{study.lead.contribution}</p>
+            <p><strong>Key trade-off.</strong> {study.lead.tradeoff}</p>
+            <div className="case-lead-links">
+              <a className="inline-link" href={`${project.repository}/commit/${study.lead.commit.revision}`}>{study.lead.commit.label}</a>
+              <a className="inline-link" href={`${sourceBase}/${study.lead.test.path}`}>{study.lead.test.label}</a>
+            </div>
+          </section>
+        )}
         <section aria-labelledby="problem">
           <h2 id="problem">The problem</h2>
           <p>{study.problem}</p>

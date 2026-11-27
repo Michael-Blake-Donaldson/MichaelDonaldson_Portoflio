@@ -7,6 +7,12 @@ type ArchitectureStep = { name: string; description: string };
 export type CaseStudyContent = {
   revision: string;
   problem: string;
+  lead?: {
+    contribution: string;
+    tradeoff: string;
+    commit: { label: string; revision: string };
+    test: Source;
+  };
   architecture: {
     steps: readonly ArchitectureStep[];
     sources: readonly Source[];
@@ -19,6 +25,12 @@ export type CaseStudyContent = {
 export const caseStudies = {
   aris: {
     revision: "c6390b61b9ac27b5fdacc428a8fdf8dbd02be551",
+    lead: {
+      contribution: "I implemented the simulator’s occupancy costmap and A* route planner, turning a map of the stockroom into paths a simulated robot can follow.",
+      tradeoff: "Inflating blocked cells by the robot’s clearance makes the search reject some narrow passages. That costs route options and keeps the planner from treating the robot as a point.",
+      commit: { label: "Costmap and A* implementation", revision: "a96a0aa2c34db8208effbee00467f3948aed49d9" },
+      test: { label: "Route optimality and clearance tests", path: "tests/unit/navigation_test.cpp" },
+    },
     problem: "An inventory audit needs both a route to the shelf and evidence of what was found there. The ARIS repository publishes this offline C++20 simulator under the name ARGUS. Its Windows operations center lets an operator queue audits, track two simulated robots, and review discrepancies by location.",
     architecture: {
       steps: [
@@ -52,6 +64,12 @@ export const caseStudies = {
   },
   orbit: {
     revision: "d2999dd20175c38e6233982f42026516aba78689",
+    lead: {
+      contribution: "I implemented finite-duration thrust in the Python propagator and added tests for propellant use and maneuver ordering.",
+      tradeoff: "Starting a new integration segment at burn boundaries adds solver restarts. It keeps each segment’s dynamics consistent and makes the order of thrust changes and impulses explicit.",
+      commit: { label: "Finite-thrust implementation", revision: "766168e3ac6ddaaa517f2f748b4211ad2a2a02cc" },
+      test: { label: "Finite-burn verification tests", path: "tests/test_finite_burns.py" },
+    },
     problem: "A maneuver changes the state of a spacecraft immediately or over a burn interval. ORBIT models those transitions, records the resulting telemetry, and gives users a way to preserve and compare runs.",
     architecture: {
       steps: [

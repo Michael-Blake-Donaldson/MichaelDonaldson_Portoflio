@@ -173,6 +173,18 @@ body {
   font-weight: 680;
 }
 
+.hero-leads {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  width: fit-content;
+  margin-block-start: 1rem;
+  background: var(--color-lemon);
+  border-block-start: 1px solid var(--color-ink);
+  font-weight: 720;
+}
+
 .hero-artwork {
   position: absolute;
   z-index: -1;

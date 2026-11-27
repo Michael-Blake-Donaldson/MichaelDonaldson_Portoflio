@@ -55,6 +55,14 @@
 .case-body section > p { max-width: 66ch; }
 .case-sources { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 0.9375rem; }
 
+.case-body .case-lead {
+  border: var(--rule);
+  border-inline-start: 0.55rem solid var(--case-accent);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.case-lead-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-weight: 720; }
+
 .technical-diagram {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

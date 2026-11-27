@@ -41,6 +41,24 @@ for (const { slug, title } of projects) {
   });
 }
 
+test("the home leads open contribution-first studies with pinned evidence", async ({ page }) => {
+  for (const { link, title, commit, tests } of [
+    { link: "Start with ARIS", title: "ARIS", commit: "a96a0aa2c34db8208effbee00467f3948aed49d9", tests: "tests/unit/navigation_test.cpp" },
+    { link: "Explore ORBIT", title: "ORBIT", commit: "766168e3ac6ddaaa517f2f748b4211ad2a2a02cc", tests: "tests/test_finite_burns.py" },
+  ]) {
+    await page.goto("/");
+    const shortcut = page.getByRole("link", { name: link, exact: true });
+    await expect(shortcut).toBeInViewport();
+    await shortcut.click();
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    const contribution = page.getByRole("region", { name: "My contribution" });
+    await expect(contribution.getByText("Key trade-off.")).toBeVisible();
+    await expect(contribution.getByRole("link").first()).toHaveAttribute("href", new RegExp(`/commit/${commit}$`));
+    expect(await contribution.getByRole("link").last().getAttribute("href")).toMatch(/\/blob\/[a-f0-9]{40}\//);
+    expect(await contribution.getByRole("link").last().getAttribute("href")).toContain(tests);
+  }
+});
+
 test("provides About, Archive, and Contact through the primary navigation", async ({ page }) => {
   await page.goto("/");
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
