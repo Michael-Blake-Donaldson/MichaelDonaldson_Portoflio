@@ -14,8 +14,8 @@ export type Vehicle = keyof typeof vehicles;
 export function simulateDispatch(order: readonly number[], assigned: readonly Vehicle[]) {
   if (order.length !== deliveries.length || assigned.length !== deliveries.length
     || new Set(order).size !== deliveries.length
-    || order.some((index) => !Number.isInteger(index) || !deliveries[index])
-    || assigned.some((vehicle) => !Object.hasOwn(vehicles, vehicle))) return null;
+    || Array.from(order).some((index) => !Number.isInteger(index) || !deliveries[index])
+    || Array.from(assigned).some((vehicle) => !Object.hasOwn(vehicles, vehicle))) return null;
 
   const available = { Van: 0, Truck: 0 };
   let deliveredOnTime = 0;

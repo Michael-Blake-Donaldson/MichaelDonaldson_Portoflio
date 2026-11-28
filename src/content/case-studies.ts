@@ -1,16 +1,16 @@
 import type { Project } from "./projects";
 
-type Source = { label: string; path: string };
+export type Source = { label: string; path: string };
 type Evidence = { paragraphs: readonly string[]; sources: readonly Source[] };
 type ArchitectureStep = { name: string; description: string };
 
 export type CaseStudyContent = {
   revision: string;
   problem: string;
-  lead?: {
+  lead: {
     contribution: string;
     tradeoff: string;
-    commit: { label: string; revision: string };
+    implementation: Source | { label: string; revision: string };
     test: Source;
   };
   architecture: {
@@ -28,7 +28,7 @@ export const caseStudies = {
     lead: {
       contribution: "I implemented the simulator’s occupancy costmap and A* route planner, turning a map of the stockroom into paths a simulated robot can follow.",
       tradeoff: "Inflating blocked cells by the robot’s clearance makes the search reject some narrow passages. That costs route options and keeps the planner from treating the robot as a point.",
-      commit: { label: "Costmap and A* implementation", revision: "a96a0aa2c34db8208effbee00467f3948aed49d9" },
+      implementation: { label: "Costmap and A* implementation", revision: "a96a0aa2c34db8208effbee00467f3948aed49d9" },
       test: { label: "Route optimality and clearance tests", path: "tests/unit/navigation_test.cpp" },
     },
     problem: "An inventory audit needs both a route to the shelf and evidence of what was found there. The ARIS repository publishes this offline C++20 simulator under the name ARGUS. Its Windows operations center lets an operator queue audits, track two simulated robots, and review discrepancies by location.",
@@ -67,7 +67,7 @@ export const caseStudies = {
     lead: {
       contribution: "I implemented finite-duration thrust in the Python propagator and added tests for propellant use and maneuver ordering.",
       tradeoff: "Starting a new integration segment at burn boundaries adds solver restarts. It keeps each segment’s dynamics consistent and makes the order of thrust changes and impulses explicit.",
-      commit: { label: "Finite-thrust implementation", revision: "766168e3ac6ddaaa517f2f748b4211ad2a2a02cc" },
+      implementation: { label: "Finite-thrust implementation", revision: "766168e3ac6ddaaa517f2f748b4211ad2a2a02cc" },
       test: { label: "Finite-burn verification tests", path: "tests/test_finite_burns.py" },
     },
     problem: "A maneuver changes the state of a spacecraft immediately or over a burn interval. ORBIT models those transitions, records the resulting telemetry, and gives users a way to preserve and compare runs.",
@@ -107,6 +107,12 @@ export const caseStudies = {
   },
   raidbase: {
     revision: "b4ff100489cc31f48b0c4b3a7faab34796032c95",
+    lead: {
+      contribution: "I built the looking-for-group application and squad workflows. The application handler checks that the listing is open and that the player hasn’t already applied.",
+      tradeoff: "A database uniqueness constraint keeps one application per player and post. A repeat submission returns a conflict instead of creating another application with its own status.",
+      implementation: { label: "Application handler", path: "src/app/api/lfg/posts/[postId]/applications/route.ts" },
+      test: { label: "Browser smoke tests", path: "tests/e2e/smoke.spec.ts" },
+    },
     problem: "Players need a way to find teammates for an upcoming session and keep a persistent squad roster. RaidBase represents those as two workflows with different states and participation rules.",
     architecture: {
       steps: [
@@ -141,6 +147,12 @@ export const caseStudies = {
   },
   drastic: {
     revision: "03c7bf5139d3bb49bef714540686e6735fd8df42",
+    lead: {
+      contribution: "I built the desktop scenario planner and wired background planning runs into the interface so it can report progress and cancellation.",
+      tradeoff: "Checking for cancellation between stages keeps the planner simple, but a running stage can finish before the planner stops.",
+      implementation: { label: "Planning engine", path: "engine/planner.py" },
+      test: { label: "Report verification", path: "tests/test_comparison_report.py" },
+    },
     problem: "Humanitarian planning involves comparing alternatives under incomplete information. DRASTIC gives planners a desktop workspace to enter operational assumptions, compare a baseline with variants, and review the coverage and cost trade-offs.",
     architecture: {
       steps: [

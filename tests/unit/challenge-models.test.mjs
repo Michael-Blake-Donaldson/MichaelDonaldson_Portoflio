@@ -55,3 +55,15 @@ test("sequencing rejects invalid step selections and out-of-bar timestamps", () 
   assert.equal(quantizePattern([Infinity], [0]), null);
   assert.equal(quantizePattern([65, 415], [1]), null);
 });
+
+test("challenge models reject missing indexed inputs", () => {
+  const incompleteIndices = [0, 1, 2];
+  delete incompleteIndices[1];
+  const incompleteVehicles = ["Van", "Truck", "Van"];
+  delete incompleteVehicles[1];
+  assert.equal(scoreSquad(incompleteIndices), null);
+  assert.equal(simulateDispatch(incompleteIndices, ["Van", "Truck", "Van"]), null);
+  assert.equal(simulateDispatch([0, 1, 2], incompleteVehicles), null);
+  assert.equal(quantizePattern([0, 125, 250], incompleteIndices), null);
+  assert.equal(quantizePattern(incompleteIndices, [0, 1, 2]), null);
+});

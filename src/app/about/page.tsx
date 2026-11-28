@@ -30,6 +30,7 @@ export default function AboutPage() {
         </section>
         <div className="editorial-actions">
           <Link className="button" href="/#work">Selected work</Link>
+          <a className="inline-link" href={profile.resume} download>Download résumé</a>
           <Link className="inline-link" href="/contact/">Contact</Link>
         </div>
       </div>

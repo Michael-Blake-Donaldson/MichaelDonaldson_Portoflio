@@ -91,3 +91,18 @@ test("narrow navigation keeps its height when the web font is unavailable", asyn
   expect(blockedFont).toBe(true);
   expect((await navigation.boundingBox())?.height).toBe(loadedHeight);
 });
+
+test("navigation labels stay within their tap targets at intermediate widths", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  for (const width of [320, 481, 530, 608, 768]) {
+    await page.setViewportSize({ width, height: 839 });
+    const overflow = await nav.locator(".nav-links a").evaluateAll((items) => items.flatMap((item) => {
+      const text = document.createRange();
+      text.selectNodeContents(item);
+      return text.getBoundingClientRect().right > item.getBoundingClientRect().right + 1 ? [item.textContent] : [];
+    }));
+    expect(overflow, `Navigation at ${width}px`).toEqual([]);
+  }
+});

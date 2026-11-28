@@ -27,33 +27,38 @@ test("serves real responsive captures with visible provenance", async ({ page })
   await expect(raidbase.getByText(/captured locally with seeded demo data/)).toBeVisible();
 });
 
-test("keeps the illustrated route keyboard-operable and motion-free", async ({ page }) => {
+test("compares the open and sealed aisle by keyboard with reduced motion", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#work");
   const feature = page.getByRole("article", { name: "ARIS" });
   const source = feature.getByRole("link", { name: "ARIS screenshot source" });
-  const disclosure = feature.locator("summary");
-  const description = feature.getByText(/^Illustrated route from berth A to shelf B/);
+  const toggle = feature.getByRole("checkbox", { name: "Seal the aisle" });
+  const open = feature.getByText("Route found · 10 moves");
+  const sealed = feature.getByText("No route found");
 
   await source.focus();
   await page.keyboard.press("Tab");
-  await expect(disclosure).toBeFocused();
-  await expect(description).toBeHidden();
-  await page.keyboard.press("Enter");
-  await expect(description).toBeVisible();
-  await expect(disclosure).toBeFocused();
-  await expect(feature.locator(".route-trace")).toHaveCSS("animation-name", "none");
+  await expect(toggle).toBeFocused();
+  await expect(open).toBeVisible();
+  await expect(feature.locator(".aisle-trace")).toHaveCSS("animation-name", "none");
   await page.keyboard.press("Space");
-  await expect(description).toBeHidden();
+  await expect(sealed).toBeVisible();
+  await expect(open).toBeHidden();
+  await page.keyboard.press("Space");
+  await expect(open).toBeVisible();
 });
 
 test.describe("static showcase", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("keeps source links and the route disclosure available without scripts", async ({ page }) => {
+  test("keeps project jumps and the route comparison available without scripts", async ({ page }) => {
     await page.goto("/#work");
-    await page.getByText("Explore an illustrated route").click();
-    await expect(page.getByText(/^Illustrated route from berth A to shelf B/)).toBeVisible();
+    const index = page.getByRole("list", { name: "Jump to a featured project" });
+    await expect(index.getByRole("link")).toHaveCount(4);
+    await index.getByRole("link", { name: /ARIS/ }).click();
+    await expect(page).toHaveURL(/#project-aris$/);
+    await page.getByRole("checkbox", { name: "Seal the aisle" }).check();
+    await expect(page.getByText("No route found")).toBeVisible();
     await expect(page.getByRole("link", { name: "ORBIT screenshot source" })).toBeVisible();
   });
 });

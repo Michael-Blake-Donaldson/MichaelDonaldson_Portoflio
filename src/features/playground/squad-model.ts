@@ -12,7 +12,7 @@ export const players: readonly { name: string; role: typeof roles[number]; slots
 
 export function scoreSquad(selection: readonly number[]) {
   if (selection.length !== 3 || new Set(selection).size !== 3) return null;
-  if (selection.some((index) => !Number.isInteger(index) || !players[index])) return null;
+  if (Array.from(selection).some((index) => !Number.isInteger(index) || !players[index])) return null;
 
   const roster = selection.map((index) => players[index]);
   const missingRoles = roles.filter((role) => !roster.some((player) => player.role === role));

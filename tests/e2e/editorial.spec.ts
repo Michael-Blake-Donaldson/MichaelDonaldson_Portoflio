@@ -2,19 +2,25 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const projects = [
-  { slug: "aris", title: "ARIS" },
-  { slug: "orbit", title: "ORBIT" },
-  { slug: "raidbase", title: "RaidBase" },
-  { slug: "drastic", title: "DRASTIC" },
+  { slug: "aris", title: "ARIS", demo: "aris" },
+  { slug: "orbit", title: "ORBIT", demo: "orbit" },
+  { slug: "raidbase", title: "RaidBase", demo: "squad" },
+  { slug: "drastic", title: "DRASTIC", demo: "relief" },
 ];
 
-for (const { slug, title } of projects) {
+for (const { slug, title, demo } of projects) {
   test(`${title} case study presents verified evidence and readable architecture`, async ({ page }) => {
     await page.goto("/#work");
     await page.getByRole("link", { name: `${title} case study` }).click();
     await expect(page).toHaveURL(new RegExp(`/work/${slug}/$`));
     await expect(page).toHaveTitle(`${title} case study · MBD / WORKS`);
     await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    const contribution = page.getByRole("region", { name: "My contribution" });
+    await expect(contribution.getByRole("link")).toHaveCount(2);
+    for (const source of await contribution.getByRole("link").all()) {
+      await expect(source).toHaveAttribute("href", /^https:\/\/github\.com\/Michael-Blake-Donaldson\/[^/]+\/(?:blob|commit)\/[0-9a-f]{40}/);
+    }
+    await expect(page.getByRole("link", { name: "Try the Playground demo" })).toHaveAttribute("href", `/playground/#${demo}-demo`);
     for (const section of ["The problem", "Architecture", "Engineering decisions", "Testing", "Limitations"]) {
       await expect(page.getByRole("heading", { level: 2, name: section })).toBeVisible();
     }
@@ -75,6 +81,7 @@ test("provides About, Archive, and Contact through the primary navigation", asyn
   await expect(outside).toContainText("Houston Texans");
   await expect(page.getByText("I build software and make music.", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Explore the Playground" })).toHaveAttribute("href", "/playground/");
+  await expect(page.getByRole("link", { name: "Download résumé" })).toHaveAttribute("href", /\.chatgpt\.site\/MichaelDonaldson_TechResume\.pdf$/);
   await navigation.getByRole("link", { name: "Archive" }).click();
   for (const name of ["TradeU", "Flint & Fern", "ASTRA", "Ecosystem Simulator"]) {
     await expect(page.getByRole("link", { name: `${name} repository README` }))

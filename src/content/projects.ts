@@ -16,6 +16,8 @@ export type Project = {
   title: string;
   subtitle: string;
   summary: string;
+  highlight: string;
+  playgroundDemo: string;
   stack: readonly string[];
   repository: `https://github.com/${string}`;
   media: ProjectCapture;
@@ -28,6 +30,8 @@ export const selectedProjects = [
     title: "ARIS",
     subtitle: "Autonomous Retail Inventory System",
     summary: "Two simulated robots navigate a stockroom and audit inventory with RFID. The upstream simulator is now called ARGUS.",
+    highlight: "A* route planning",
+    playgroundDemo: "aris",
     stack: ["C++20", "Robotics", "Simulated RFID"],
     repository: "https://github.com/Michael-Blake-Donaldson/ARIS---Autonomous-Retail-Inventory-System",
     media: {
@@ -45,6 +49,8 @@ export const selectedProjects = [
     title: "ORBIT",
     subtitle: "Aerospace Mission Simulation Engine",
     summary: "Plan Earth-orbit missions, schedule maneuvers, inspect telemetry, and compare saved trajectories.",
+    highlight: "Finite-thrust simulation",
+    playgroundDemo: "orbit",
     stack: ["Python", "Java", "Orbital mechanics"],
     repository: "https://github.com/Michael-Blake-Donaldson/ORBIT",
     media: {
@@ -62,6 +68,8 @@ export const selectedProjects = [
     title: "RaidBase",
     subtitle: "Gaming community and squad management",
     summary: "Organize looking-for-group posts and coordinate squads in a community platform for players.",
+    highlight: "Squad and application workflows",
+    playgroundDemo: "squad",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma"],
     repository: "https://github.com/Michael-Blake-Donaldson/RaidBase",
     media: {
@@ -93,6 +101,8 @@ export const selectedProjects = [
     title: "DRASTIC",
     subtitle: "Humanitarian scenario planning",
     summary: "Model humanitarian response needs and compare scenario variants in a desktop planning tool.",
+    highlight: "Scenario modeling and comparison",
+    playgroundDemo: "relief",
     stack: ["Python", "PySide6", "SQLite"],
     repository: "https://github.com/Michael-Blake-Donaldson/Drastic",
     media: {

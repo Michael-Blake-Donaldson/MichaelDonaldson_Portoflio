@@ -14,11 +14,11 @@ export function ProjectShowcase({ project }: { project: Project }) {
   const headingId = `project-${project.slug}`;
 
   return (
-    <article className={`project-feature project-feature-${project.slug}`} aria-labelledby={headingId}>
+    <article className={`project-feature project-feature-${project.slug}`} id={headingId} aria-labelledby={`${headingId}-heading`} tabIndex={-1}>
       <div className="project-feature-inner shell">
         <div className="project-intro">
           <header>
-            <h3 id={headingId}>{project.title}</h3>
+            <h3 id={`${headingId}-heading`}>{project.title}</h3>
             <p className="project-subtitle">{project.subtitle}</p>
           </header>
           <div className="project-description">

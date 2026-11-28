@@ -15,7 +15,7 @@ test("the planner distinguishes unreachable, stationary, and invalid routes", ()
   assert.deepEqual(planRoute({ ...grid, blocked: [1, 3] }), { kind: "unreachable" });
   assert.deepEqual(planRoute({ ...grid, start: 8 }), { kind: "found", path: [8] });
   for (const invalid of [
-    { width: 13 }, { height: 0 }, { start: -1 }, { goal: 8.5 }, { blocked: [9] }, { blocked: [0] },
+    { width: 13 }, { height: 0 }, { start: -1 }, { goal: 8.5 }, { blocked: [9] }, { blocked: [0] }, { blocked: Array(1) },
   ]) {
     assert.deepEqual(planRoute({ ...grid, ...invalid }), { kind: "invalid" });
   }

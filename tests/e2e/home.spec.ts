@@ -9,6 +9,7 @@ test("places the developer and work within reach", async ({ page }) => {
   const resume = page.getByRole("link", { name: "Download résumé" });
   await expect(resume).toBeInViewport();
   await expect(resume).toHaveAttribute("href", /\.chatgpt\.site\/MichaelDonaldson_TechResume\.pdf$/);
+  await expect(page.getByRole("link", { name: "Try the A* route" })).toBeInViewport();
   await page.getByRole("link", { name: "Selected work" }).click();
   await expect(page).toHaveURL(/#work$/);
   await expect(page.getByRole("heading", { name: "Selected work" })).toBeInViewport();

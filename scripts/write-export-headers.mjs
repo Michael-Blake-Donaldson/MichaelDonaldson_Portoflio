@@ -4,16 +4,22 @@ import { join, resolve } from "node:path";
 
 const root = resolve("out");
 const entries = await readdir(root, { recursive: true, withFileTypes: true });
-const pages = entries.filter((entry) => entry.isFile() && entry.name.endsWith(".html"));
+const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith(".html"));
+const pages = [];
 const hashes = new Set();
 
-for (const page of pages) {
-  const html = (await readFile(join(page.parentPath, page.name), "utf8")).replace(/\r\n?/g, "\n");
+for (const file of files) {
+  const filename = join(file.parentPath, file.name);
+  const html = (await readFile(filename, "utf8")).replace(/\r\n?/g, "\n");
+  const pageHashes = new Set();
   // Next generates trusted HTML. Hash the inline script body exactly as the browser reads it.
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     if (/(?:^|\s)src\s*=/i.test(attributes) || !body) continue;
-    hashes.add(`'sha256-${createHash("sha256").update(body).digest("base64")}'`);
+    const hash = `'sha256-${createHash("sha256").update(body).digest("base64")}'`;
+    pageHashes.add(hash);
+    hashes.add(hash);
   }
+  pages.push({ filename, html, pageHashes });
 }
 
 if (!hashes.size) throw new Error("The static export has no inline bootstrap scripts to authorize.");
@@ -29,23 +35,26 @@ const directives = [
   "media-src 'self'",
   "style-src 'self'",
   "style-src-attr 'none'",
-  `script-src 'self' ${[...hashes].sort().join(" ")}`,
   "script-src-attr 'none'",
 ];
 
-const cspLine = `  Content-Security-Policy: ${[...directives, "frame-ancestors 'none'"].join("; ")}`;
+function scriptSource(allowedHashes) {
+  return ["script-src 'self'", ...[...allowedHashes].sort()].join(" ");
+}
+
+const cspLine = `  Content-Security-Policy: ${[...directives, scriptSource(hashes), "frame-ancestors 'none'"].join("; ")}`;
 if (cspLine.length > 2000) {
   throw new Error("The CSP line exceeds the static host's 2,000-character header rule limit.");
 }
 
 // Some static hosts serve the _headers file without applying it to responses.
-const metaPolicy = `<meta http-equiv="Content-Security-Policy" content="${directives.join("; ")}">`;
-for (const page of pages) {
-  const filename = join(page.parentPath, page.name);
-  const html = await readFile(filename, "utf8");
+for (const { filename, html, pageHashes } of pages) {
+  const metaPolicy = `<meta http-equiv="Content-Security-Policy" content="${[...directives, scriptSource(pageHashes)].join("; ")}">`;
+  const existing = /<meta http-equiv="Content-Security-Policy" content="[^"]*">/i;
   const head = /<head\b[^>]*>/i;
-  if (!head.test(html)) throw new Error(`No document head in ${page.name}.`);
-  await writeFile(filename, html.replace(head, (tag) => tag + metaPolicy));
+  if (!head.test(html)) throw new Error(`No document head in ${filename}.`);
+  const updated = html.replace(existing, "").replace(head, (tag) => tag + metaPolicy);
+  await writeFile(filename, updated);
 }
 
 await writeFile(join(root, "_headers"), [

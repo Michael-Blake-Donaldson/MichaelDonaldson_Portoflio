@@ -2,6 +2,40 @@
   padding-block: clamp(2rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 3.75rem);
 }
 
+.work-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-block-start: clamp(1.3rem, 3vw, 2rem);
+}
+
+.work-index li { display: grid; }
+.work-index-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: start;
+  gap: 0.35rem 0.5rem;
+  padding: clamp(0.65rem, 1.5vw, 1.25rem);
+  border: var(--rule);
+  font-size: 0.875rem;
+}
+
+.work-index-link strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.3vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.work-index-link span:not(.work-index-arrow) { grid-area: 2 / 1 / 3 / -1; }
+.work-index-link:hover strong, .work-index-link:focus-visible strong { text-decoration: underline; text-underline-offset: 0.18em; }
+.work-index-arrow { grid-area: 1 / 2; font-weight: 800; }
+.work-index-aris { background: var(--color-lemon); }
+.work-index-orbit { background: var(--color-cobalt); color: var(--color-paper); }
+.work-index-raidbase { background: var(--color-coral); }
+.work-index-drastic { background: var(--color-ink); color: var(--color-paper); }
+
 .project-feature {
   --project-padding: clamp(2.25rem, 7vw, 7rem);
   border-block-start: var(--rule);
@@ -76,53 +110,63 @@
 .project-feature-aris .project-capture { box-shadow: 0.45rem 0.45rem var(--color-ink); }
 
 .route-artwork {
-  margin-block-start: 0.9rem;
-  border-block: 1px solid var(--color-ink);
+  margin-block-start: 1rem;
+  border: var(--rule);
+  padding: clamp(0.8rem, 2vw, 1.5rem);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
-.route-artwork summary {
+.route-artwork h4 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.3vw, 2rem);
+  letter-spacing: -0.035em;
+  color: var(--color-lemon);
+}
+
+.route-artwork > p { margin-block-start: 0.4rem; }
+.route-artwork > label {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
-  padding: 0.63rem 0.25rem;
-  width: fit-content;
+  padding-inline-start: 0.5rem;
   cursor: pointer;
   font-weight: 720;
 }
 
-.route-artwork summary:hover { text-decoration: underline; }
-.route-artwork p { padding-block: 0.8rem; max-width: 60ch; }
-
-.route-grid {
-  position: relative;
-  min-height: 7rem;
-  border: var(--rule);
-  background:
-    linear-gradient(90deg, var(--color-paper) 1px, transparent 1px) left top / 10% 25%,
-    linear-gradient(var(--color-paper) 1px, transparent 1px) left top / 10% 25%,
-    var(--color-ink);
-}
-
-.route-trace {
-  position: absolute;
-  inset: 25% 15% 26% 15%;
-  border-block-start: 0.25rem solid var(--color-lemon);
-  border-inline-end: 0.25rem solid var(--color-lemon);
-}
-
-.route-marker {
+.aisle-toggle { accent-color: var(--color-lemon); }
+.aisle-map {
   display: grid;
-  place-items: center;
-  position: absolute;
-  width: 1.6rem;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: var(--color-lemon);
-  color: var(--color-ink);
-  font-weight: 800;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: center;
+  border-block: 1px solid currentColor;
+  padding-block: 0.8rem;
 }
 
-.route-start { inset: 25% auto auto 15%; }
-.route-end { inset: 74% auto auto 85%; }
+.aisle-toggle:checked ~ .aisle-open,
+.aisle-toggle:not(:checked) ~ .aisle-sealed { display: none; }
+.aisle-grid {
+  width: 100%;
+  height: auto;
+  border: 1px solid currentColor;
+}
+
+.aisle-grid rect { fill: transparent; stroke: var(--color-paper); stroke-opacity: 0.4; }
+.aisle-grid .aisle-wall { fill: var(--color-coral); }
+.aisle-trace {
+  fill: none;
+  stroke: var(--color-lemon);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aisle-marker circle { fill: var(--color-lemon); }
+.aisle-marker text { fill: var(--color-ink); font-size: 12px; font-weight: 800; }
+.aisle-result { font-size: 0.875rem; overflow-wrap: anywhere; }
+.aisle-result-title { margin-block-end: 0.4rem; font-weight: 800; color: var(--color-lemon); }
+.route-artwork > .inline-link { margin-block-start: 0.45rem; }
 
 .project-feature-orbit {
   background: var(--color-cobalt);
@@ -227,6 +271,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .aisle-trace { animation: trace-aisle 650ms ease-out both; }
   .raid-line { transition: translate 190ms ease; }
   .raid-poster:hover .raid-line { translate: 0; }
 
@@ -245,10 +290,21 @@
   to { translate: 0; }
 }
 
+@keyframes trace-aisle {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
 @media (max-width: 47.99rem) {
+  .work-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-feature .project-feature-inner,
   .project-feature-orbit .project-intro { grid-template-columns: minmax(0, 1fr); }
 
   .project-feature-orbit .project-feature-inner::before,
   .project-feature-orbit .project-feature-inner::after { inset-block-start: 45%; width: 80%; }
+}
+
+@media (max-width: 36rem) {
+  .aisle-map { grid-template-columns: minmax(0, 1fr); }
+  .aisle-grid { max-width: 11rem; }
 }

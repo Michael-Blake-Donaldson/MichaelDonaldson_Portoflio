@@ -20,7 +20,7 @@ export function planRoute({ width, height, start, goal, blocked }: GridPlan): Ro
 
   const size = width * height;
   const isCell = (cell: number) => Number.isInteger(cell) && cell >= 0 && cell < size;
-  if (blocked.length > size || !isCell(start) || !isCell(goal) || !blocked.every(isCell)) {
+  if (blocked.length > size || !isCell(start) || !isCell(goal) || !Array.from(blocked).every(isCell)) {
     return { kind: "invalid" };
   }
 

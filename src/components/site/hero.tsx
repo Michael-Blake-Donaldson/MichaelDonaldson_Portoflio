@@ -22,6 +22,7 @@ export function Hero() {
         <ul className="hero-leads" role="list" aria-label="Start with these projects">
           <li><Link className="inline-link" href="/work/aris/" prefetch={false}>Start with ARIS</Link></li>
           <li><Link className="inline-link" href="/work/orbit/" prefetch={false}>Explore ORBIT</Link></li>
+          <li><a className="inline-link" href="#aisle-test">Try the A* route</a></li>
         </ul>
       </div>
     </section>

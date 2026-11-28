@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CaseStudyContent } from "@/content/case-studies";
+import type { CaseStudyContent, Source } from "@/content/case-studies";
 import type { Project } from "@/content/projects";
 import { MediaFigure } from "./media-figure";
 import { TechnicalDiagram } from "./technical-diagram";
@@ -11,29 +11,32 @@ const sections = [
   { key: "limitations", title: "Limitations" },
 ] as const;
 
+function sourceHref(base: string, pathWithFragment: Source["path"]) {
+  const [path, fragment] = pathWithFragment.split("#", 2);
+  const url = new URL(path.split("/").map(encodeURIComponent).join("/"), `${base}/`);
+  if (fragment) url.hash = fragment;
+  return url.href;
+}
+
 function SourceLinks({ base, sources }: {
   base: string;
   sources: CaseStudyContent["architecture"]["sources"];
 }) {
   return (
     <ul className="case-sources" role="list" aria-label="Source references">
-      {sources.map((source) => {
-        const [path, fragment] = source.path.split("#", 2);
-        const url = new URL(path.split("/").map(encodeURIComponent).join("/"), `${base}/`);
-        if (fragment) url.hash = fragment;
-
-        return (
-          <li key={source.path}>
-            <a className="inline-link" href={url.href}>{source.label}</a>
-          </li>
-        );
-      })}
+      {sources.map(({ label, path }) => (
+        <li key={path}><a className="inline-link" href={sourceHref(base, path)}>{label}</a></li>
+      ))}
     </ul>
   );
 }
 
 export function CaseStudy({ project, study }: { project: Project; study: CaseStudyContent }) {
   const sourceBase = `${project.repository}/blob/${study.revision}`;
+  const { implementation, test } = study.lead;
+  const implementationHref = "path" in implementation
+    ? sourceHref(sourceBase, implementation.path)
+    : `${project.repository}/commit/${implementation.revision}`;
 
   return (
     <article className="case-study" data-project={project.slug}>
@@ -46,17 +49,15 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
         </div>
       </header>
       <div className="shell case-body">
-        {study.lead && (
-          <section className="case-lead" aria-labelledby="case-contribution">
-            <h2 id="case-contribution">My contribution</h2>
-            <p>{study.lead.contribution}</p>
-            <p><strong>Key trade-off.</strong> {study.lead.tradeoff}</p>
-            <div className="case-lead-links">
-              <a className="inline-link" href={`${project.repository}/commit/${study.lead.commit.revision}`}>{study.lead.commit.label}</a>
-              <a className="inline-link" href={`${sourceBase}/${study.lead.test.path}`}>{study.lead.test.label}</a>
-            </div>
-          </section>
-        )}
+        <section className="case-lead" aria-labelledby="case-contribution">
+          <h2 id="case-contribution">My contribution</h2>
+          <p>{study.lead.contribution}</p>
+          <p><strong>Key trade-off.</strong> {study.lead.tradeoff}</p>
+          <div className="case-lead-links">
+            <a className="inline-link" href={implementationHref}>{implementation.label}</a>
+            <a className="inline-link" href={sourceHref(sourceBase, test.path)}>{test.label}</a>
+          </div>
+        </section>
         <section aria-labelledby="problem">
           <h2 id="problem">The problem</h2>
           <p>{study.problem}</p>
@@ -83,11 +84,9 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
         ))}
         <div className="editorial-actions">
           <Link className="button" href="/#work">Back to selected work</Link>
-          {(project.slug === "aris" || project.slug === "orbit") && (
-            <Link className="inline-link" href={`/playground/#${project.slug}-demo`} prefetch={false}>
-              Try the Playground demo
-            </Link>
-          )}
+          <Link className="inline-link" href={`/playground/#${project.playgroundDemo}-demo`} prefetch={false}>
+            Try the Playground demo
+          </Link>
         </div>
       </div>
     </article>
