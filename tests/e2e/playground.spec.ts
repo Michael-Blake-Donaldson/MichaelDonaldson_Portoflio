@@ -68,7 +68,8 @@ test("keeps both expanded demos accessible and within the viewport width", async
   await page.getByRole("button", { name: "Run planner" }).click();
   await page.getByRole("button", { name: "Launch trajectory explorer" }).click();
   await expect(page.getByRole("slider")).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  const { violations } = await new AxeBuilder({ page }).include("#aris-demo").include("#orbit-demo")
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
 });

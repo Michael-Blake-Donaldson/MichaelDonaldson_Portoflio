@@ -166,7 +166,7 @@ body {
   font-weight: 760;
 }
 
-.button:hover { background: var(--color-ink); color: var(--color-paper); }
+.button:hover { background: var(--color-ink); color: var(--color-paper); box-shadow: 1px 1px var(--color-ink); }
 
 .hero-actions .inline-link {
   background: var(--color-lemon);
@@ -254,7 +254,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-title span:last-child { animation: headline-settle 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .button { transition: background-color 140ms ease, color 140ms ease; }
+  .button { transition: box-shadow 140ms ease; }
 }
 
 @keyframes headline-settle {
