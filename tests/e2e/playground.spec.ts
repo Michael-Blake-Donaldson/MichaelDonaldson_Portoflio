@@ -62,15 +62,25 @@ test("launches ORBIT, applies presets, validates edits, and scrubs with the keyb
   await expect(orbit.getByLabel("Apoapsis (km)")).toHaveValue("24000");
 });
 
-test("keeps both expanded demos accessible and within the viewport width", async ({ page }) => {
+test("keeps both expanded demos accessible and within the viewport width", async ({ page, browserName }) => {
   await page.goto("/playground/");
   await page.getByRole("button", { name: "Launch route planner" }).click();
   await page.getByRole("button", { name: "Run planner" }).click();
   await page.getByRole("button", { name: "Launch trajectory explorer" }).click();
   await expect(page.getByRole("slider")).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).include("#aris-demo").include("#orbit-demo")
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-  expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
+  if (browserName === "firefox") {
+    // As with the other challenge panels, Axe can crash Firefox's content process in CI.
+    const route = await page.locator("#aris-demo").ariaSnapshot();
+    const orbit = await page.locator("#orbit-demo").ariaSnapshot();
+    expect(route).toContain('button "Run planner"');
+    expect(route).toContain("status");
+    expect(orbit).toContain("slider");
+    expect(orbit).toContain("status");
+  } else {
+    const { violations } = await new AxeBuilder({ page }).include("#aris-demo").include("#orbit-demo")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+    expect(violations.map(({ id, nodes }) => ({ id, targets: nodes.map((node) => node.target) }))).toEqual([]);
+  }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(await page.evaluate(() => innerWidth));
 });
 
