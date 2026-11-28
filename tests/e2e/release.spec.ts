@@ -106,3 +106,15 @@ test("navigation labels stay within their tap targets at intermediate widths", a
     expect(overflow, `Navigation at ${width}px`).toEqual([]);
   }
 });
+
+test("the Playground jump list keeps its height when the web font is unavailable", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 851 });
+  await page.goto("/playground/");
+  const list = page.getByRole("list", { name: "Jump to a Playground study" });
+  await page.evaluate(() => document.fonts.ready);
+  const loadedHeight = (await list.boundingBox())?.height;
+  await page.route("**/*inter-latin-wght-normal*.woff2", (route) => route.abort());
+  await page.reload();
+  await page.evaluate(() => document.fonts.ready);
+  expect((await list.boundingBox())?.height).toBe(loadedHeight);
+});
