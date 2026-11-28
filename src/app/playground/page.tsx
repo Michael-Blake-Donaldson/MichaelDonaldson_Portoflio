@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { DemoLauncher } from "@/features/playground/demo-launcher";
 import { makeOrbit } from "@/features/playground/orbit-model";
 import { cellName, gridHeight, gridWidth, orbitPresets, routePresets } from "@/features/playground/presets";
 import { planRoute } from "@/features/playground/route-model";
+import { pageMetadata } from "@/lib/site-metadata";
 import "./playground.css";
 
-export const metadata: Metadata = {
-  title: "Playground · MBD / WORKS",
-  description: "Five hands-on engineering challenges covering routing, orbital simulation, squad matching, logistics, and music timing.",
-};
+export const metadata = pageMetadata(
+  "Playground · MBD / WORKS",
+  "Five hands-on engineering challenges covering routing, orbital simulation, squad matching, logistics, and music timing.",
+  "/playground/",
+);
 
 const exampleRoute = planRoute({ ...routePresets.stockroom, width: gridWidth, height: gridHeight });
 const exampleOrbit = makeOrbit(orbitPresets.circle.periapsisKm, orbitPresets.circle.apoapsisKm)!;
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
-const challengeSource = "https://github.com/Michael-Blake-Donaldson/MichaelDonaldson_Portoflio/blob/codex/mbd-works-release/src/features/playground";
+const challengeSource = "https://github.com/Michael-Blake-Donaldson/MichaelDonaldson_Portoflio/blob/cd1443cf7b1330b60dad1b9c9c857850e58b6eb2/src/features/playground";
 
 const challenges = [
   {

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/work/case-study";
 import { caseStudies } from "@/content/case-studies";
 import { selectedProjects } from "@/content/projects";
+import { pageMetadata } from "@/lib/site-metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = selectedProjects.find((entry) => entry.slug === slug);
   if (!project) notFound();
-  return { title: `${project.title} case study · MBD / WORKS`, description: project.summary };
+  return pageMetadata(`${project.title} case study · MBD / WORKS`, project.summary, `/work/${project.slug}/`);
 }
 
 export default async function WorkPage({ params }: PageProps) {

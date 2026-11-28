@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { Hero } from "@/components/site/hero";
 import { SelectedWork } from "@/components/work/selected-work";
-import { profile } from "@/content/profile";
+import { pageMetadata } from "@/lib/site-metadata";
+
+export const metadata = pageMetadata(
+  "MBD / WORKS — Michael Blake Donaldson",
+  "Software engineering, autonomous systems, simulation, and design by Michael Blake Donaldson.",
+  "/",
+);
 
 export default function Home() {
   return (
@@ -21,7 +27,7 @@ export default function Home() {
         <div className="shell about-inner">
           <h2 className="section-title" id="about-heading">About</h2>
           <div>
-            <p>{profile.name} develops software and explores music, art, graphic design, and interactive experiences.</p>
+            <p>I build software, make music, and root for the New Jersey Devils and Houston Texans.</p>
             <Link className="inline-link" href="/about/">More about Michael</Link>
           </div>
         </div>

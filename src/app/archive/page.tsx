@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { archive } from "@/content/archive";
+import { pageMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Project archive · MBD / WORKS",
-  description: "Additional public projects by Michael Blake Donaldson.",
-};
+export const metadata = pageMetadata(
+  "Project archive · MBD / WORKS",
+  "Additional public projects by Michael Blake Donaldson.",
+  "/archive/",
+);
 
 export default function ArchivePage() {
   return (

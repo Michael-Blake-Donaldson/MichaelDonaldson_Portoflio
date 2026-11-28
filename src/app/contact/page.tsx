@@ -1,10 +1,11 @@
-import type { Metadata } from "next";
 import { Contact } from "@/components/site/contact";
+import { pageMetadata } from "@/lib/site-metadata";
 
-export const metadata: Metadata = {
-  title: "Contact · MBD / WORKS",
-  description: "Find Michael Blake Donaldson and his public work on GitHub.",
-};
+export const metadata = pageMetadata(
+  "Contact · MBD / WORKS",
+  "Contact Michael Blake Donaldson or explore his work on GitHub.",
+  "/contact/",
+);
 
 export default function ContactPage() {
   return (

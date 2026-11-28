@@ -5,10 +5,11 @@ import "./globals.css";
 import "./editorial.css";
 import { Footer } from "@/components/site/footer";
 import { Navigation } from "@/components/site/navigation";
+import { siteOrigin } from "@/content/profile";
 
 export const metadata: Metadata = {
-  title: "MBD / WORKS — Michael Blake Donaldson",
-  description: "Software engineering, autonomous systems, simulation, and design by Michael Blake Donaldson.",
+  metadataBase: new URL(siteOrigin),
+  icons: { icon: { url: "/favicon.ico", type: "image/x-icon", sizes: "32x32 48x48" } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

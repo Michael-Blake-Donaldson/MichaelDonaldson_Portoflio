@@ -66,7 +66,11 @@ test("provides About, Archive, and Contact through the primary navigation", asyn
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
   await navigation.getByRole("link", { name: "About" }).click();
   await expect(page.getByRole("heading", { name: "Michael Blake Donaldson", level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Creative practice" })).toBeVisible();
+  const outside = page.getByRole("region", { name: "Outside of code" });
+  await expect(outside).toContainText("New Jersey Devils");
+  await expect(outside).toContainText("Houston Texans");
+  await expect(page.getByText("I build software and make music.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore the Playground" })).toHaveAttribute("href", "/playground/");
   await navigation.getByRole("link", { name: "Archive" }).click();
   for (const name of ["TradeU", "Flint & Fern", "ASTRA", "Ecosystem Simulator"]) {
     await expect(page.getByRole("link", { name: `${name} repository README` }))
