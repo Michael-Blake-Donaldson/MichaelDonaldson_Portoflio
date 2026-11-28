@@ -27,6 +27,10 @@ for (const { slug, title } of projects) {
     }
     await expect(page.getByRole("main").getByRole("img")).toHaveCount(slug === "raidbase" ? 2 : 1);
     if (slug === "raidbase") {
+      await expect(page.getByRole("link", { name: "LFG application workflow" }))
+        .toHaveAttribute("href", /\/posts\/%5BpostId%5D\/applications\/route\.ts$/);
+      await expect(page.getByRole("link", { name: "Squad membership workflow" }))
+        .toHaveAttribute("href", /\/squads\/%5BsquadId%5D\/members\/route\.ts$/);
       const pendingCapture = page.getByRole("img", { name: /Application pending status/ });
       await pendingCapture.scrollIntoViewIfNeeded();
       await expect.poll(() => pendingCapture.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);

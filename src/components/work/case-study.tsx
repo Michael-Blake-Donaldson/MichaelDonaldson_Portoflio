@@ -17,11 +17,17 @@ function SourceLinks({ base, sources }: {
 }) {
   return (
     <ul className="case-sources" role="list" aria-label="Source references">
-      {sources.map((source) => (
-        <li key={source.path}>
-          <a className="inline-link" href={`${base}/${source.path}`}>{source.label}</a>
-        </li>
-      ))}
+      {sources.map((source) => {
+        const [path, fragment] = source.path.split("#", 2);
+        const url = new URL(path.split("/").map(encodeURIComponent).join("/"), `${base}/`);
+        if (fragment) url.hash = fragment;
+
+        return (
+          <li key={source.path}>
+            <a className="inline-link" href={url.href}>{source.label}</a>
+          </li>
+        );
+      })}
     </ul>
   );
 }
