@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { cellName, gridHeight, gridWidth, routePresets } from "@/features/playground/presets";
 import { planRoute } from "@/features/playground/route-model";
 
@@ -57,7 +56,7 @@ export function RouteIllustration() {
       <label htmlFor="seal-aisle">Seal the aisle</label>
       <AisleMap preset={stockroom} className="aisle-open" />
       <AisleMap preset={sealed} className="aisle-sealed" />
-      <Link className="inline-link" href="/playground/#aris-demo" prefetch={false}>Open the full route planner</Link>
+      <a className="inline-link" href="/playground/#aris-demo">Open the full route planner</a>
     </section>
   );
 }

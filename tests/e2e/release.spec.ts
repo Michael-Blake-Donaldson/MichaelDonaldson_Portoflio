@@ -25,6 +25,11 @@ test("the export serves its security policy and caches fingerprinted assets", as
 
 test("hydration, case navigation, and lazy demos run under an enforced CSP", async ({ page }) => {
   const violations: string[] = [];
+  const segmentRequests: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.searchParams.has("_rsc")) segmentRequests.push(url.pathname);
+  });
   await page.exposeFunction("recordReleasePolicyViolation", (rule: string) => violations.push(rule));
   await page.addInitScript(() => {
     document.addEventListener("securitypolicyviolation", (event) => {
@@ -47,6 +52,7 @@ test("hydration, case navigation, and lazy demos run under an enforced CSP", asy
   await page.getByRole("button", { name: "Run planner" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Route found" })).toBeVisible();
   expect(violations).toEqual([]);
+  expect(segmentRequests).toEqual([]);
 });
 
 test("the document enforces its CSP on hosts that omit the HTTP policy", async ({ page }) => {

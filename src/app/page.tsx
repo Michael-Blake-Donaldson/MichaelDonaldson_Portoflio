@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Hero } from "@/components/site/hero";
 import { SelectedWork } from "@/components/work/selected-work";
 import { pageMetadata } from "@/lib/site-metadata";
@@ -19,7 +18,7 @@ export default function Home() {
           <h2 className="section-title" id="playground-heading">Playground</h2>
           <div>
             <p>Five playable studies in routing, orbital simulation, squad matching, logistics, and music timing.</p>
-            <Link className="inline-link" href="/playground/" prefetch={false}>Explore the Playground</Link>
+            <a className="inline-link" href="/playground/">Explore the Playground</a>
           </div>
         </div>
       </section>
@@ -28,7 +27,7 @@ export default function Home() {
           <h2 className="section-title" id="about-heading">About</h2>
           <div>
             <p>I build software, make music, and root for the New Jersey Devils and Houston Texans.</p>
-            <Link className="inline-link" href="/about/">More about Michael</Link>
+            <a className="inline-link" href="/about/">More about Michael</a>
           </div>
         </div>
       </section>

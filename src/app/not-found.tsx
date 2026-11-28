@@ -1,4 +1,3 @@
-import Link from "next/link";
 
 export default function NotFound() {
   return (
@@ -10,7 +9,7 @@ export default function NotFound() {
         </div>
       </header>
       <div className="shell editorial-body">
-        <Link className="button" href="/#work">Selected work</Link>
+        <a className="button" href="/#work">Selected work</a>
       </div>
     </div>
   );

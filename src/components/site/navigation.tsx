@@ -1,17 +1,16 @@
-import Link from "next/link";
 import { profile } from "@/content/profile";
 
 export function Navigation() {
   return (
     <header className="site-header">
       <nav className="site-nav shell" aria-label="Main navigation">
-        <Link className="wordmark" href="/">MBD <span>/</span> WORKS</Link>
+        <a className="wordmark" href="/">MBD <span>/</span> WORKS</a>
         <div className="nav-links">
-          <Link href="/#work">Work</Link>
-          <Link href="/playground/" prefetch={false}>Playground</Link>
-          <Link href="/about/">About</Link>
-          <Link href="/archive/">Archive</Link>
-          <Link href="/contact/">Contact</Link>
+          <a href="/#work">Work</a>
+          <a href="/playground/">Playground</a>
+          <a href="/about/">About</a>
+          <a href="/archive/">Archive</a>
+          <a href="/contact/">Contact</a>
           <a href={profile.github}>GitHub</a>
         </div>
       </nav>

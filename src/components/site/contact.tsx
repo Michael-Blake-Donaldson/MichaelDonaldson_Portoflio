@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/content/profile";
 
 export function Contact() {
@@ -10,7 +9,7 @@ export function Contact() {
         <a className="inline-link" href={profile.github}>GitHub profile</a>
         <a className="inline-link" href={profile.resume} download>Download résumé</a>
       </div>
-      <Link className="inline-link" href="/#work">Browse project repositories</Link>
+      <a className="inline-link" href="/#work">Browse project repositories</a>
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { profile } from "@/content/profile";
 import { pageMetadata } from "@/lib/site-metadata";
 
@@ -26,12 +25,12 @@ export default function AboutPage() {
         <section className="editorial-copy" aria-labelledby="what-i-build">
           <h2 id="what-i-build">What I like to build</h2>
           <p>I like building things you can try for yourself. In the Playground, you can route a robot, trace an orbit, or hear what happens when you snap a beat to the grid.</p>
-          <Link className="inline-link" href="/playground/" prefetch={false}>Explore the Playground</Link>
+          <a className="inline-link" href="/playground/">Explore the Playground</a>
         </section>
         <div className="editorial-actions">
-          <Link className="button" href="/#work">Selected work</Link>
+          <a className="button" href="/#work">Selected work</a>
           <a className="inline-link" href={profile.resume} download>Download résumé</a>
-          <Link className="inline-link" href="/contact/">Contact</Link>
+          <a className="inline-link" href="/contact/">Contact</a>
         </div>
       </div>
     </div>

@@ -130,6 +130,8 @@ Page metadata and the sitemap share the production origin defined in `src/conten
 
 The Sites deployment keeps the approved résumé at its existing production URL. Static hosts that apply the generated `_headers` file also send the HTTP security headers. Sites serves the per-page CSP from the HTML document. Host support for HTTP response headers is required to enforce framing and Permissions-Policy directives.
 
+Internal anchors use ordinary document navigation. Sites serves the exported HTML for each page, while the Playground still loads its interactive modules on demand. This avoids the React Server Component segment-prefetch requests observed returning 404 on the static host.
+
 ### Playground challenges
 
 - **Squad drafting** demonstrates constraint-based matching and ranking. Assemble a team from seeded profiles, then inspect role coverage, schedule conflicts, and the compatibility score.

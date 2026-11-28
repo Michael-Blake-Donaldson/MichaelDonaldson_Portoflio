@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { MediaFigure } from "./media-figure";
 import { RaidBaseArtwork, RouteIllustration } from "./project-artwork";
@@ -27,9 +26,9 @@ export function ProjectShowcase({ project }: { project: Project }) {
               {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
             <div className="showcase-links">
-              <Link className="inline-link" href={`/work/${project.slug}/`} prefetch={false} aria-label={`${project.title} case study`}>
+              <a className="inline-link" href={`/work/${project.slug}/`} aria-label={`${project.title} case study`}>
                 Case study
-              </Link>
+              </a>
               <a className="inline-link" href={project.repository} aria-label={`${project.title} repository on GitHub`}>
                 Repository
               </a>

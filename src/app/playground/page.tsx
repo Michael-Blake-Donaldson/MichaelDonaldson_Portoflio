@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { DemoLauncher } from "@/features/playground/demo-launcher";
 import { makeOrbit } from "@/features/playground/orbit-model";
 import { cellName, gridHeight, gridWidth, orbitPresets, routePresets } from "@/features/playground/presets";
@@ -67,7 +66,7 @@ export default function PlaygroundPage() {
             <div>
               <h2 id="aris-demo-heading">ARIS route planner</h2>
               <p>Run A* through a six-by-six stockroom with four-direction movement and equal step costs.</p>
-              <Link className="inline-link" href="/work/aris/">ARIS case study</Link>
+              <a className="inline-link" href="/work/aris/">ARIS case study</a>
             </div>
             <div className="demo-example demo-example-route">
               <h3>Worked example</h3>
@@ -86,7 +85,7 @@ export default function PlaygroundPage() {
             <div>
               <h2 id="orbit-demo-heading">ORBIT trajectory</h2>
               <p>Set the nearest and farthest orbital radii, then step through an idealized two-body orbit. The model assumes a spherical Earth and omits burns and drag.</p>
-              <Link className="inline-link" href="/work/orbit/">ORBIT case study</Link>
+              <a className="inline-link" href="/work/orbit/">ORBIT case study</a>
             </div>
             <div className="demo-example demo-example-orbit">
               <h3>Worked example</h3>
