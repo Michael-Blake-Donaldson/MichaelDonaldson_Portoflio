@@ -8,12 +8,43 @@ import "./playground.css";
 
 export const metadata: Metadata = {
   title: "Playground · MBD / WORKS",
-  description: "Try an ARIS-inspired route planner and an ORBIT-inspired trajectory explorer.",
+  description: "Five hands-on engineering challenges covering routing, orbital simulation, squad matching, logistics, and music timing.",
 };
 
 const exampleRoute = planRoute({ ...routePresets.stockroom, width: gridWidth, height: gridHeight });
 const exampleOrbit = makeOrbit(orbitPresets.circle.periapsisKm, orbitPresets.circle.apoapsisKm)!;
 const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const challengeSource = "https://github.com/Michael-Blake-Donaldson/MichaelDonaldson_Portoflio/blob/codex/mbd-works-release/src/features/playground";
+
+const challenges = [
+  {
+    id: "squad",
+    title: "Squad drafting",
+    label: "squad draft",
+    skill: "Constraint-based matching",
+    description: "Draft three players from a seeded roster and build the highest-scoring team that can actually play together.",
+    rules: "An eligible squad covers Lead, Flex, and Support and shares a play day. Each covered role earns 20 points, each shared day earns 15, and individual fit scores are added.",
+    model: "squad-model.ts",
+  },
+  {
+    id: "relief",
+    title: "Relief logistics",
+    label: "relief dispatch",
+    skill: "Scheduling and discrete-event simulation",
+    description: "Dispatch a van and a truck to deliver 14 kits before three deadlines. Read the timeline to find where delays build.",
+    rules: "Each vehicle must return before its next trip. The van carries 4 kits, the truck carries 8, and the truck takes one extra minute per leg. Over-capacity jobs never leave.",
+    model: "relief-model.ts",
+  },
+  {
+    id: "sequencer",
+    title: "Music sequencing",
+    label: "music sequencer",
+    skill: "Event scheduling and quantization",
+    description: "Snap four off-grid hits to an eight-step rhythm and inspect exactly how far each event moved. Play the result with optional synthesized audio.",
+    rules: "Each step is 125 ms apart. Assign each hit to the nearest available grid time. Ties go to the later step. The timing report works with audio muted.",
+    model: "sequencer-model.ts",
+  },
+] as const;
 
 export default function PlaygroundPage() {
   return (
@@ -21,7 +52,12 @@ export default function PlaygroundPage() {
       <header className="editorial-hero editorial-hero-lemon">
         <div className="shell playground-hero">
           <h1>Playground</h1>
-          <p>Route a stockroom robot. Trace an orbit around Earth. Change the inputs and inspect the result one step at a time.</p>
+          <p>Five interactive studies. Make a decision, run the model, and see how it responds.</p>
+          <ul className="playground-index" role="list" aria-label="Jump to a Playground study">
+            <li><a className="inline-link" href="#aris-demo">ARIS route</a></li>
+            <li><a className="inline-link" href="#orbit-demo">ORBIT trajectory</a></li>
+            {challenges.map(({ id, title }) => <li key={id}><a className="inline-link" href={`#${id}-demo`}>{title}</a></li>)}
+          </ul>
         </div>
       </header>
       <section className="playground-panel" id="aris-demo" aria-labelledby="aris-demo-heading">
@@ -60,6 +96,26 @@ export default function PlaygroundPage() {
           <DemoLauncher demo="orbit" label="trajectory explorer" />
         </div>
       </section>
+      {challenges.map(({ id, title, label, skill, description, rules, model }) => (
+        <section className={`playground-panel playground-panel-${id}`} id={`${id}-demo`} key={id}
+          aria-labelledby={`${id}-demo-heading`}>
+          <div className="shell playground-inner">
+            <div className="demo-intro">
+              <div>
+                <h2 id={`${id}-demo-heading`}>{title}</h2>
+                <p className="challenge-skill">{skill}</p>
+                <p>{description}</p>
+                <a className="inline-link" href={`${challengeSource}/${model}`}>{title} model on GitHub</a>
+              </div>
+              <div className="demo-example">
+                <h3>How to play</h3>
+                <p>{rules}</p>
+              </div>
+            </div>
+            <DemoLauncher demo={id} label={label} />
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

@@ -6,6 +6,9 @@ import type { ComponentType } from "react";
 const demos = {
   aris: () => import("./route-demo"),
   orbit: () => import("./orbit-demo"),
+  squad: () => import("./squad-game"),
+  relief: () => import("./relief-game"),
+  sequencer: () => import("./sequencer-game"),
 };
 const subscribe = () => () => {};
 const clientSnapshot = () => true;
@@ -51,7 +54,7 @@ export function DemoLauncher({ demo, label }: { demo: keyof typeof demos; label:
         {loading ? "Loading…" : `Launch ${label}`}
       </button>}
       {failed && <p role="alert">The demo couldn’t load. Try again or reload this page.</p>}
-      <noscript><p>The interactive controls require JavaScript. Explore the worked example above.</p></noscript>
+      <noscript><p>The interactive controls require JavaScript. The example or rules above remain available.</p></noscript>
     </div>
   );
 }

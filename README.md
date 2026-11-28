@@ -2,7 +2,7 @@
 
 **GOOD SOFTWARE. LOUD IDEAS.**
 
-Michael Blake Donaldson’s software engineering portfolio. The Phase 1 checkout inspection found one empty tracked file, `initial`, at `158948e`. The site now includes the homepage, four project showcases and case studies, About, Archive, Contact, and two interactive Playground demos.
+Michael Blake Donaldson’s software engineering portfolio. The Phase 1 checkout inspection found one empty tracked file, `initial`, at `158948e`. The site now includes the homepage, four project showcases and case studies, About, Archive, Contact, and five interactive Playground studies.
 
 ## Local development
 
@@ -47,7 +47,7 @@ Define primitive colors and spacing in CSS custom properties and expose semantic
 
 ## Application architecture
 
-Use Next.js App Router, React, strict TypeScript, and Tailwind CSS. Pin a supported Node version and dependencies with npm’s lockfile. Prefer static export and generate the case-study routes at build time. React Server Components render editorial pages at build time. Small Client Components handle motion, artwork controls, and the two Playground demos. Use local static files and typed TypeScript content. The portfolio needs no API, database, analytics script, or environment variables for its core features. [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports) · [Client component lazy loading](https://nextjs.org/docs/app/guides/lazy-loading)
+Use Next.js App Router, React, strict TypeScript, and Tailwind CSS. Pin a supported Node version and dependencies with npm’s lockfile. Prefer static export and generate the case-study routes at build time. React Server Components render editorial pages at build time. Small Client Components handle motion, artwork controls, and the Playground studies. Use local static files and typed TypeScript content. The portfolio needs no API, database, analytics script, or environment variables for its core features. [Next.js static exports](https://nextjs.org/docs/app/guides/static-exports) · [Client component lazy loading](https://nextjs.org/docs/app/guides/lazy-loading)
 
 | Route | Purpose |
 | --- | --- |
@@ -121,7 +121,13 @@ Complete these phases in order. Verify and review each phase before starting the
 | --- | --- | --- |
 | 1 | **Feature ARIS and ORBIT contributions. Complete.** Add direct homepage links and open both case studies with Michael’s contribution, a trade-off, and links to the implementation and tests. | Both paths are live and verified at mobile width. The implementation links point to commits authored by Michael. |
 | 2 | **Show RaidBase running. Complete.** Keep the coral poster alongside a genuine LFG board capture and show the pending application state in the case study. | Captured the seeded flow on a pinned public revision. The join request returned HTTP 201. Both captures have descriptive alt text, captions, and revision links. |
-| 3 | **Expand the Playground.** Add three small, original games alongside the existing route and orbit demos. Initial concepts are a squad-drafting puzzle, a relief-resource allocation challenge, and a music-pattern game. | Give each game a clear objective, a playable loop, feedback, and a replay control. Check touch and keyboard input, reduced motion, and visual equivalents for audio cues. Keep game code lazy-loaded and use deterministic tests for game rules. |
+| 3 | **Expand the Playground with playable engineering challenges. Complete.** Squad drafting, relief logistics, and music sequencing join the existing route and orbit demos for five studies. | Each challenge states the skill, explains its rules, shows a result breakdown, and links to the model. The launchers load each challenge on demand. Unit tests verify the game rules, and Playwright covers keyboard input, touch-sized layouts, reduced motion, resets, and the muted music flow. |
 | 4 | **Make About personal.** Build a first-person page from Michael’s own stories, interests, and answers. Cover who he is outside work, what music, art, or design mean to him, and the experiences he wants to share. Connect those details to his professional background where the connection is genuine. | Michael reviews the draft for voice, accuracy, and what he wants public. Record the themes and verified experiences to carry into the final résumé phase. |
 | 5 | **Polish how the site travels.** Design a poster-style social preview image. Add canonical URLs, social metadata, a favicon, robots directives, and a sitemap. Audit links across the entire site, then merge the passing release branch into `main`. | Verify live metadata and asset URLs, check how the share card renders, and confirm that links, fragments, redirects, and downloads reach their intended destinations. Verify CI and the merged default branch after the merge. |
 | 6 | **Final phase. Improve and replace the actual résumé.** Review the current résumé and target roles with Michael. Rework the summary, role bullets, skills, and project evidence for a quick senior hiring-manager skim and reliable ATS text extraction. Use facts Michael can verify. Deliver an editable version and an approved, selectable-text PDF, then replace the production résumé at its existing URL. | Check extracted text, reading order, conventional headings, dates, job-relevant terms, and clickable URLs. Review the visual PDF and its consistency with About. Verify the approved PDF downloads from the live homepage and Contact page and recheck links affected by the update. |
+
+### Playground challenges
+
+- **Squad drafting** demonstrates constraint-based matching and ranking. Assemble a team from seeded profiles, then inspect role coverage, schedule conflicts, and the compatibility score.
+- **Relief logistics** demonstrates scheduling and discrete-event simulation. Assign vehicles and supplies against deadlines, then compare delivery timelines and identify bottlenecks.
+- **Music sequencing** demonstrates event scheduling and quantization. Build a timed pattern and inspect which events were moved to the grid and by how much. The timing view supports the full challenge with audio muted.

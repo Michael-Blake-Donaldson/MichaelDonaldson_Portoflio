@@ -76,9 +76,10 @@ test("keeps both expanded demos accessible and within the viewport width", async
 test.describe("Playground with scripts disabled", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("includes both worked examples and their case-study links", async ({ page }) => {
+  test("includes both worked examples and all three challenge rules", async ({ page }) => {
     await page.goto("/playground/");
     await expect(page.getByRole("heading", { name: "Worked example" })).toHaveCount(2);
+    await expect(page.getByRole("heading", { name: "How to play" })).toHaveCount(3);
     await expect(page.getByText(/A1 to F6/)).toBeVisible();
     await expect(page.getByText(/Period 5,828.5 s/)).toBeVisible();
     await expect(page.getByRole("link", { name: "ARIS case study" })).toBeVisible();

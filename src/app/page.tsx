@@ -12,7 +12,7 @@ export default function Home() {
         <div className="shell about-inner">
           <h2 className="section-title" id="playground-heading">Playground</h2>
           <div>
-            <p>Plan a robot route or scrub through an orbit in two interactive studies.</p>
+            <p>Five playable studies in routing, orbital simulation, squad matching, logistics, and music timing.</p>
             <Link className="inline-link" href="/playground/" prefetch={false}>Explore the Playground</Link>
           </div>
         </div>
