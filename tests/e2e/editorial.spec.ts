@@ -109,7 +109,6 @@ test.describe("static routes", () => {
 
   test("loads case studies without client JavaScript and serves a real 404", async ({ page }) => {
     await page.goto("/#work");
-    await page.evaluate(() => document.fonts.ready);
     await page.getByRole("link", { name: "ORBIT case study" }).press("Enter");
     await expect(page.getByRole("heading", { name: "ORBIT", level: 1 })).toBeVisible();
     await expect(page.getByRole("list", { name: "System data flow" })).toBeVisible();
