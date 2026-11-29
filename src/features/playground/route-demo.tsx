@@ -136,14 +136,16 @@ export default function RouteDemo() {
                   const routeCell = path?.includes(cell);
                   const endpoint = isStart || isGoal;
                   const mark = isStart && isGoal ? "S/G" : isStart ? "S" : isGoal ? "G" : blocked ? "×" : routeCell ? "•" : "";
-                  const label = isStart && isGoal ? ", start and destination" : isStart ? ", start" : isGoal ? ", destination" : "";
+                  const description = isStart && isGoal ? "Start and destination" : isStart ? "Start cell" : "Destination cell";
+                  const descriptionId = `route-endpoint-${cell}`;
                   return (
                     <div key={cell} role="gridcell">
                       <button
                         ref={(element) => { buttons.current[cell] = element; }}
                         className="route-cell"
                         type="button"
-                        aria-label={`${cellName(cell)}${label}`}
+                        aria-label={cellName(cell)}
+                        aria-describedby={endpoint ? descriptionId : undefined}
                         aria-disabled={endpoint || undefined}
                         aria-pressed={endpoint ? undefined : blocked}
                         aria-current={cell === activeCell ? "step" : undefined}
@@ -163,6 +165,7 @@ export default function RouteDemo() {
                         <span>{cellName(cell)}</span>
                         {mark && <span className="route-cell-marker" aria-hidden="true">{mark}</span>}
                       </button>
+                      {endpoint && <span id={descriptionId} hidden>{description}</span>}
                     </div>
                   );
               })}

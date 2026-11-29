@@ -41,7 +41,10 @@ test("launches ARIS on demand and supports keyboard editing, stepping, and reset
   await expect(board.getByRole("row")).toHaveCount(6);
   await expect(board.getByRole("gridcell")).toHaveCount(36);
   await expect(board.locator('button[tabindex="0"]')).toHaveCount(1);
-  await board.getByRole("button", { name: "A1, start", exact: true }).focus();
+  const start = board.getByRole("button", { name: "A1", exact: true });
+  await expect(start).toHaveAccessibleDescription("Start cell");
+  await expect(board.getByRole("button", { name: "F6", exact: true })).toHaveAccessibleDescription("Destination cell");
+  await start.focus();
   await page.keyboard.press("ArrowRight");
   const b1 = board.getByRole("button", { name: "B1", exact: true });
   await expect(b1).toBeFocused();
@@ -51,7 +54,7 @@ test("launches ARIS on demand and supports keyboard editing, stepping, and reset
   await page.keyboard.press("End");
   await expect(board.getByRole("button", { name: "F1", exact: true })).toBeFocused();
   await page.keyboard.press("Home");
-  await expect(board.getByRole("button", { name: "A1, start", exact: true })).toBeFocused();
+  await expect(start).toBeFocused();
 
   await route.getByLabel("Layout preset").selectOption("sealed");
   await route.getByRole("button", { name: "Run planner" }).click();
