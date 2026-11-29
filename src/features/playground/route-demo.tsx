@@ -160,7 +160,8 @@ export default function RouteDemo() {
                           applyLayout({ ...layout, blocked: next });
                         }}
                       >
-                        <span aria-hidden="true">{mark || cellName(cell)}</span>
+                        <span>{cellName(cell)}</span>
+                        {mark && <span className="route-cell-marker" aria-hidden="true">{mark}</span>}
                       </button>
                     </div>
                   );

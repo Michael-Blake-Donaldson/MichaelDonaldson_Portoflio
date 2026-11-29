@@ -136,6 +136,8 @@ The responsive checks cover narrow phones, landscape, tablet, and wide desktop l
 
 Playground launchers announce loading progress. When a visitor moves to another control during a download, it keeps focus and the launcher announces when the demo is ready.
 
+Desktop and mobile Chromium scan all public pages and the expanded Playground with Axe, including its WCAG 2.2 AA rules. The stockroom grid keeps cell coordinates visible alongside state markers so the spoken control name matches the displayed coordinate.
+
 ### Playground challenges
 
 - **Squad drafting** demonstrates constraint-based matching and ranking. Assemble a team from seeded profiles, then inspect role coverage, schedule conflicts, and the compatibility score.

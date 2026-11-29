@@ -47,6 +47,7 @@ test("launches ARIS on demand and supports keyboard editing, stepping, and reset
   await expect(b1).toBeFocused();
   await page.keyboard.press("Space");
   await expect(b1).toHaveAttribute("aria-pressed", "true");
+  await expect(b1.getByText("B1", { exact: true })).toBeVisible();
   await page.keyboard.press("End");
   await expect(board.getByRole("button", { name: "F1", exact: true })).toBeFocused();
   await page.keyboard.press("Home");
@@ -58,6 +59,7 @@ test("launches ARIS on demand and supports keyboard editing, stepping, and reset
   await route.getByRole("button", { name: "Reset planner" }).click();
   await route.getByRole("button", { name: "Run planner" }).click();
   await expect(route.getByRole("status")).toHaveText(/10 moves.*Step 0.*A1/);
+  await expect(b1.getByText("B1", { exact: true })).toBeVisible();
   await route.getByRole("button", { name: "Next step" }).press("Enter");
   await expect(route.getByRole("status")).toHaveText(/Step 1 of 10/);
   await route.getByRole("button", { name: "Previous step" }).click();
