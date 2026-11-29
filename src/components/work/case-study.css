@@ -32,6 +32,7 @@
 .case-hero .inline-link { font-weight: 720; }
 
 .case-body {
+  container: case-body / inline-size;
   display: grid;
   gap: clamp(2rem, 5vw, 4rem);
   max-width: calc(52rem + 2 * var(--gutter));
@@ -76,6 +77,7 @@
   background: var(--case-accent);
   color: var(--case-foreground);
   padding: 0.95rem;
+  overflow-wrap: anywhere;
 }
 
 .technical-diagram li + li::before {
@@ -97,7 +99,7 @@
   to { transform: translateX(0); }
 }
 
-@media (max-width: 42rem) {
+@container case-body (width < 39rem) {
   .technical-diagram { grid-template-columns: 1fr; }
   .technical-diagram li + li::before {
     inset: auto auto 100% 1.2rem;

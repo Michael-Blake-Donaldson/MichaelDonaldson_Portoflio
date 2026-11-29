@@ -86,7 +86,12 @@ body {
   min-height: 2.75rem;
 }
 
-.inline-link { text-decoration: underline; text-underline-offset: 0.25em; }
+.inline-link {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 .nav-links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 
 .hero {
@@ -235,9 +240,11 @@ body {
   background: var(--color-coral);
 }
 
+.about-strip, .playground-strip { container: home-strip / inline-size; }
+
 .about-inner {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
   gap: 1.1rem 2rem;
   align-items: center;
   padding-block: clamp(2rem, 5vw, 4rem);
@@ -251,6 +258,10 @@ body {
 }
 .playground-strip .inline-link { font-weight: 730; }
 .site-footer { padding-block: 0.55rem; }
+
+@container home-strip (width < 48rem) {
+  .about-inner { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-title span:last-child { animation: headline-settle 480ms cubic-bezier(0.22, 1, 0.36, 1) both; }

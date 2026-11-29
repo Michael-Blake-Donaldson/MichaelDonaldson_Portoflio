@@ -1,6 +1,34 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("a slow demo announces progress and preserves focus after the visitor moves on", async ({ page }) => {
+  await page.goto("/playground/");
+  const route = page.getByRole("region", { name: "ARIS route planner" });
+  const launch = route.getByRole("button", { name: "Launch route planner" });
+  await expect(launch).toBeVisible();
+
+  const download = Promise.withResolvers<void>();
+  await page.route("**/_next/static/chunks/*.js", async (request) => {
+    await download.promise;
+    await request.continue();
+  });
+
+  const nextLink = page.getByRole("link", { name: "ORBIT case study" });
+  const announcement = route.locator('[aria-live="polite"]');
+  try {
+    await launch.press("Enter");
+    await expect(announcement).toHaveText("Loading route planner.");
+    await nextLink.focus();
+    await expect(nextLink).toBeFocused();
+  } finally {
+    download.resolve();
+  }
+
+  await expect(route.getByRole("button", { name: "Run planner" })).toBeVisible();
+  await expect(announcement).toHaveText("The route planner is ready.");
+  await expect(nextLink).toBeFocused();
+});
+
 test("launches ARIS on demand and supports keyboard editing, stepping, and reset", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("navigation").getByRole("link", { name: "Playground" }).click();

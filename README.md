@@ -134,6 +134,8 @@ Internal anchors use ordinary document navigation. Sites serves the exported HTM
 
 The responsive checks cover narrow phones, landscape, tablet, and wide desktop layouts, plus enlarged text and user-defined text spacing. The ARIS grid has a single tab stop and supports directional keyboard movement. The homepage route comparison announces changes when scripts are available and remains operable without them. Forced-colors styles distinguish route and orbit markers using the system palette.
 
+Playground launchers announce loading progress. When a visitor moves to another control during a download, it keeps focus and the launcher announces when the demo is ready.
+
 ### Playground challenges
 
 - **Squad drafting** demonstrates constraint-based matching and ranking. Assemble a team from seeded profiles, then inspect role coverage, schedule conflicts, and the compatibility score.
