@@ -150,9 +150,9 @@
   min-width: 0;
 }
 
-.challenge-choice:has(input) { display: flex; align-items: start; gap: 0.55rem; cursor: pointer; }
+.challenge-choice:has(input) { display: flex; align-items: start; gap: 0.55rem; min-block-size: 2.75rem; cursor: pointer; }
 .challenge-choice:has(input:checked) { background: var(--color-lemon); }
-.challenge-choice input { margin-block-start: 0.28rem; accent-color: var(--color-cobalt); }
+.challenge-choice input { flex: none; inline-size: 1.5rem; block-size: 1.5rem; accent-color: var(--color-cobalt); }
 .demo-controls legend { margin-block-end: 0.55rem; font-weight: 780; }
 .demo-controls .button:disabled { border-style: dashed; box-shadow: none; }
 
@@ -169,16 +169,21 @@
 
 .route-board {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1px;
   width: min(100%, 27rem);
   border: var(--rule);
   background: var(--color-ink);
 }
 
+.route-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; }
+.route-row [role="gridcell"] { min-width: 0; }
+
 .route-cell {
   position: relative;
   min-width: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
   aspect-ratio: 1;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -231,4 +236,17 @@
 @media (max-width: 48rem) {
   .demo-intro, .demo-workbench { grid-template-columns: minmax(0, 1fr); }
   .playground-hero::after { inset: -12% -15% auto auto; width: 55vw; }
+}
+
+@media (forced-colors: active) {
+  .orbit-plot {
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .orbit-track, .orbit-earth { border-color: CanvasText; }
+  .orbit-earth { background: repeating-linear-gradient(-38deg, CanvasText 0 1px, Canvas 1px 5px); }
+  .orbit-craft { background: Highlight; border-color: CanvasText; }
+  .route-cell:focus-visible { outline-color: Highlight; }
 }

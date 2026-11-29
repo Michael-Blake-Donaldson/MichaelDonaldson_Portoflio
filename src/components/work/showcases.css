@@ -124,7 +124,7 @@
   color: var(--color-lemon);
 }
 
-.route-artwork > p { margin-block-start: 0.4rem; }
+.route-artwork > p:not(.aisle-announcement) { margin-block-start: 0.4rem; }
 .route-artwork > label {
   display: inline-flex;
   align-items: center;
@@ -134,7 +134,12 @@
   font-weight: 720;
 }
 
-.aisle-toggle { accent-color: var(--color-lemon); }
+.aisle-toggle {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  vertical-align: middle;
+  accent-color: var(--color-lemon);
+}
 .aisle-map {
   display: grid;
   grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
@@ -307,4 +312,12 @@
 @media (max-width: 36rem) {
   .aisle-map { grid-template-columns: minmax(0, 1fr); }
   .aisle-grid { max-width: 11rem; }
+}
+
+@media (forced-colors: active) {
+  .aisle-grid rect { stroke: CanvasText; }
+  .aisle-grid .aisle-wall { fill: CanvasText; }
+  .aisle-trace, .aisle-marker circle { stroke: Highlight; }
+  .aisle-marker circle { fill: Highlight; }
+  .aisle-marker text { fill: HighlightText; }
 }

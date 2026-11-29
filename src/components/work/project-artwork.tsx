@@ -1,5 +1,6 @@
 import { cellName, gridHeight, gridWidth, routePresets } from "@/features/playground/presets";
 import { planRoute } from "@/features/playground/route-model";
+import { AisleToggle } from "./aisle-toggle";
 
 const { stockroom, sealed } = routePresets;
 const size = 40;
@@ -8,9 +9,17 @@ const center = (cell: number) => ({
   y: (Math.floor(cell / gridWidth) + 0.5) * size,
 });
 
-function AisleMap({ preset, className }: { preset: typeof stockroom; className: string }) {
+function makeAisleExample(preset: typeof stockroom) {
   const result = planRoute({ ...preset, width: gridWidth, height: gridHeight });
   const path = result.kind === "found" ? result.path : [];
+  return { preset, path, summary: path.length ? `Route found · ${path.length - 1} moves` : "No route found" };
+}
+
+const openAisle = makeAisleExample(stockroom);
+const sealedAisle = makeAisleExample(sealed);
+
+function AisleMap({ example, className }: { example: ReturnType<typeof makeAisleExample>; className: string }) {
+  const { preset, path, summary } = example;
   const points = path.map((cell) => {
     const { x, y } = center(cell);
     return `${x},${y}`;
@@ -36,7 +45,7 @@ function AisleMap({ preset, className }: { preset: typeof stockroom; className: 
         })}
       </svg>
       <div className="aisle-result">
-        <p className="aisle-result-title">{path.length ? `Route found · ${path.length - 1} moves` : "No route found"}</p>
+        <p className="aisle-result-title">{summary}</p>
         {path.length > 0 ? (
           <p>{path.map(cellName).join(" → ")}</p>
         ) : (
@@ -52,10 +61,9 @@ export function RouteIllustration() {
     <section className="route-artwork" id="aisle-test" aria-labelledby="aisle-test-title" tabIndex={-1}>
       <h4 id="aisle-test-title">Can the robot reach F6?</h4>
       <p>Seal the aisle to see how the Playground’s A* model handles a blocked route.</p>
-      <input className="aisle-toggle" type="checkbox" id="seal-aisle" />
-      <label htmlFor="seal-aisle">Seal the aisle</label>
-      <AisleMap preset={stockroom} className="aisle-open" />
-      <AisleMap preset={sealed} className="aisle-sealed" />
+      <AisleToggle openResult={openAisle.summary} sealedResult={sealedAisle.summary} />
+      <AisleMap example={openAisle} className="aisle-open" />
+      <AisleMap example={sealedAisle} className="aisle-sealed" />
       <a className="inline-link" href="/playground/#aris-demo">Open the full route planner</a>
     </section>
   );

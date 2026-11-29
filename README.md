@@ -132,6 +132,8 @@ The Sites deployment keeps the approved résumé at its existing production URL.
 
 Internal anchors use ordinary document navigation. Sites serves the exported HTML for each page, while the Playground still loads its interactive modules on demand. This avoids the React Server Component segment-prefetch requests observed returning 404 on the static host.
 
+The responsive checks cover narrow phones, landscape, tablet, and wide desktop layouts, plus enlarged text and user-defined text spacing. The ARIS grid has a single tab stop and supports directional keyboard movement. The homepage route comparison announces changes when scripts are available and remains operable without them. Forced-colors styles distinguish route and orbit markers using the system palette.
+
 ### Playground challenges
 
 - **Squad drafting** demonstrates constraint-based matching and ranking. Assemble a team from seeded profiles, then inspect role coverage, schedule conflicts, and the compatibility score.

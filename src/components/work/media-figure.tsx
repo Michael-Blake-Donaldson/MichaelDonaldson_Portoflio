@@ -12,7 +12,7 @@ export function MediaFigure({ capture, projectTitle, sizes }: {
         <source
           type="image/webp"
           srcSet={[...capture.variants, capture].map(({ path, width }) => `${path} ${width}w`).join(", ")}
-          sizes={sizes}
+          sizes={`auto, ${sizes}`}
         />
         <img
           src={capture.path}
@@ -20,6 +20,7 @@ export function MediaFigure({ capture, projectTitle, sizes }: {
           width={capture.width}
           height={capture.height}
           loading="lazy"
+          sizes="auto"
           decoding="async"
         />
       </picture>

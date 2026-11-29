@@ -9,13 +9,20 @@ test("launches ARIS on demand and supports keyboard editing, stepping, and reset
   await expect(route.getByRole("button", { name: "Run planner" })).toHaveCount(0);
   await route.getByRole("button", { name: "Launch route planner" }).click();
   await expect(route.getByRole("heading", { level: 3, name: /^route planner$/i })).toBeFocused();
-  const board = route.getByRole("group", { name: "Stockroom grid" });
+  const board = route.getByRole("grid", { name: "Stockroom grid" });
+  await expect(board.getByRole("row")).toHaveCount(6);
+  await expect(board.getByRole("gridcell")).toHaveCount(36);
+  await expect(board.locator('button[tabindex="0"]')).toHaveCount(1);
   await board.getByRole("button", { name: "A1, start", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
   const b1 = board.getByRole("button", { name: "B1", exact: true });
   await expect(b1).toBeFocused();
   await page.keyboard.press("Space");
   await expect(b1).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("End");
+  await expect(board.getByRole("button", { name: "F1", exact: true })).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(board.getByRole("button", { name: "A1, start", exact: true })).toBeFocused();
 
   await route.getByLabel("Layout preset").selectOption("sealed");
   await route.getByRole("button", { name: "Run planner" }).click();

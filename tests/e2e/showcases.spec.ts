@@ -33,8 +33,9 @@ test("compares the open and sealed aisle by keyboard with reduced motion", async
   const feature = page.getByRole("article", { name: "ARIS" });
   const source = feature.getByRole("link", { name: "ARIS screenshot source" });
   const toggle = feature.getByRole("checkbox", { name: "Seal the aisle" });
-  const open = feature.getByText("Route found · 10 moves");
-  const sealed = feature.getByText("No route found");
+  const open = feature.locator(".aisle-open .aisle-result-title");
+  const sealed = feature.locator(".aisle-sealed .aisle-result-title");
+  const status = feature.getByRole("status");
 
   await source.focus();
   await page.keyboard.press("Tab");
@@ -44,8 +45,11 @@ test("compares the open and sealed aisle by keyboard with reduced motion", async
   await page.keyboard.press("Space");
   await expect(sealed).toBeVisible();
   await expect(open).toBeHidden();
+  await expect(status).toHaveText("No route found");
+  await expect(toggle).toBeFocused();
   await page.keyboard.press("Space");
   await expect(open).toBeVisible();
+  await expect(status).toHaveText("Route found · 10 moves");
 });
 
 test.describe("static showcase", () => {

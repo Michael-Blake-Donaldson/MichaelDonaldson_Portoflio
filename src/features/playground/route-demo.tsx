@@ -8,6 +8,7 @@ import type { GridPlan, RouteResult } from "./route-model";
 
 type PresetName = keyof typeof routePresets;
 type Layout = Pick<GridPlan, "start" | "goal" | "blocked">;
+const rows = Array.from({ length: gridHeight }, (_, row) => gridCells.slice(row * gridWidth, (row + 1) * gridWidth));
 
 function CellSelect({ label, value, onChange }: {
   label: string;
@@ -24,7 +25,7 @@ function CellSelect({ label, value, onChange }: {
   );
 }
 
-function neighborOnKey(cell: number, key: string) {
+function neighborOnKey(cell: number, key: string, wholeGrid: boolean) {
   const column = cell % gridWidth;
   const row = Math.floor(cell / gridWidth);
   switch (key) {
@@ -32,6 +33,8 @@ function neighborOnKey(cell: number, key: string) {
     case "ArrowRight": return column < gridWidth - 1 ? cell + 1 : cell;
     case "ArrowUp": return row > 0 ? cell - gridWidth : cell;
     case "ArrowDown": return row < gridHeight - 1 ? cell + gridWidth : cell;
+    case "Home": return wholeGrid ? 0 : row * gridWidth;
+    case "End": return wholeGrid ? gridCells.length - 1 : (row + 1) * gridWidth - 1;
     default: return null;
   }
 }
@@ -69,7 +72,7 @@ export default function RouteDemo() {
   }
 
   function moveFocus(event: KeyboardEvent<HTMLButtonElement>, cell: number) {
-    const next = neighborOnKey(cell, event.key);
+    const next = neighborOnKey(cell, event.key, event.ctrlKey);
     if (next === null) return;
     event.preventDefault();
     buttons.current[next]?.focus();
@@ -122,43 +125,48 @@ export default function RouteDemo() {
         </div>
       </div>
       <div className="demo-visual">
-        <p id="grid-instructions">Toggle blocked cells with a click or Space. Use arrow keys to move between cells.</p>
-        <div className="route-board" role="group" aria-label="Stockroom grid" aria-describedby="grid-instructions">
-          {gridCells.map((cell) => {
-            const isStart = cell === layout.start;
-            const isGoal = cell === layout.goal;
-            const blocked = layout.blocked.includes(cell);
-            const routeCell = path?.includes(cell);
-            const endpoint = isStart || isGoal;
-            const mark = isStart && isGoal ? "S/G" : isStart ? "S" : isGoal ? "G" : blocked ? "×" : routeCell ? "•" : "";
-            const label = isStart && isGoal ? ", start and destination" : isStart ? ", start" : isGoal ? ", destination" : "";
-            return (
-              <button
-                key={cell}
-                ref={(element) => { buttons.current[cell] = element; }}
-                className="route-cell"
-                type="button"
-                aria-label={`${cellName(cell)}${label}`}
-                aria-disabled={endpoint || undefined}
-                aria-pressed={endpoint ? undefined : blocked}
-                aria-current={cell === activeCell ? "step" : undefined}
-                data-endpoint={endpoint || undefined}
-                data-blocked={blocked || undefined}
-                data-route={routeCell || undefined}
-                tabIndex={cell === tabCell ? 0 : -1}
-                onFocus={() => setTabCell(cell)}
-                onKeyDown={(event) => moveFocus(event, cell)}
-                onClick={() => {
-                  if (endpoint) return;
-                  const next = blocked ? layout.blocked.filter((wall) => wall !== cell) : [...layout.blocked, cell];
-                  setPreset("custom");
-                  applyLayout({ ...layout, blocked: next });
-                }}
-              >
-                <span aria-hidden="true">{mark || cellName(cell)}</span>
-              </button>
-            );
-          })}
+        <p id="grid-instructions">Toggle blocked cells with a tap or Space. Use arrow keys to move between cells. Home and End jump to the ends of the row.</p>
+        <div className="route-board" role="grid" aria-label="Stockroom grid" aria-describedby="grid-instructions">
+          {rows.map((row) => (
+            <div className="route-row" role="row" key={row[0]}>
+              {row.map((cell) => {
+                  const isStart = cell === layout.start;
+                  const isGoal = cell === layout.goal;
+                  const blocked = layout.blocked.includes(cell);
+                  const routeCell = path?.includes(cell);
+                  const endpoint = isStart || isGoal;
+                  const mark = isStart && isGoal ? "S/G" : isStart ? "S" : isGoal ? "G" : blocked ? "×" : routeCell ? "•" : "";
+                  const label = isStart && isGoal ? ", start and destination" : isStart ? ", start" : isGoal ? ", destination" : "";
+                  return (
+                    <div key={cell} role="gridcell">
+                      <button
+                        ref={(element) => { buttons.current[cell] = element; }}
+                        className="route-cell"
+                        type="button"
+                        aria-label={`${cellName(cell)}${label}`}
+                        aria-disabled={endpoint || undefined}
+                        aria-pressed={endpoint ? undefined : blocked}
+                        aria-current={cell === activeCell ? "step" : undefined}
+                        data-endpoint={endpoint || undefined}
+                        data-blocked={blocked || undefined}
+                        data-route={routeCell || undefined}
+                        tabIndex={cell === tabCell ? 0 : -1}
+                        onFocus={() => setTabCell(cell)}
+                        onKeyDown={(event) => moveFocus(event, cell)}
+                        onClick={() => {
+                          if (endpoint) return;
+                          const next = blocked ? layout.blocked.filter((wall) => wall !== cell) : [...layout.blocked, cell];
+                          setPreset("custom");
+                          applyLayout({ ...layout, blocked: next });
+                        }}
+                      >
+                        <span aria-hidden="true">{mark || cellName(cell)}</span>
+                      </button>
+                    </div>
+                  );
+              })}
+            </div>
+          ))}
         </div>
         <p className="demo-legend">S · Start, G · Destination, × · Blocked, • · Route</p>
       </div>
