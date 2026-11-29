@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-url";
 
 export default function NotFound() {
   return (
@@ -9,7 +10,7 @@ export default function NotFound() {
         </div>
       </header>
       <div className="shell editorial-body">
-        <a className="button" href="/#work">Selected work</a>
+        <a className="button" href={sitePath("/#work")}>Selected work</a>
       </div>
     </div>
   );

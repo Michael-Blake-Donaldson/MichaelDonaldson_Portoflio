@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
-import { siteOrigin } from "@/content/profile";
+import { absoluteSiteUrl } from "@/lib/site-url";
 import { selectedProjects } from "@/content/projects";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+  const paths = [
     "/", "/about/", "/archive/", "/contact/", "/playground/",
-    ...selectedProjects.map(({ slug }) => `/work/${slug}/`),
-  ].map((path) => ({ url: new URL(path, siteOrigin).href }));
+    ...selectedProjects.map(({ slug }) => `/work/${slug}/` as const),
+  ] as const;
+  return paths.map((path) => ({ url: absoluteSiteUrl(path) }));
 }

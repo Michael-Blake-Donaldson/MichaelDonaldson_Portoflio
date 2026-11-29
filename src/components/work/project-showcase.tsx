@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-url";
 import type { Project } from "@/content/projects";
 import { MediaFigure } from "./media-figure";
 import { RaidBaseArtwork, RouteIllustration } from "./project-artwork";
@@ -26,7 +27,7 @@ export function ProjectShowcase({ project }: { project: Project }) {
               {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
             </ul>
             <div className="showcase-links">
-              <a className="inline-link" href={`/work/${project.slug}/`} aria-label={`${project.title} case study`}>
+              <a className="inline-link" href={sitePath(`/work/${project.slug}/`)} aria-label={`${project.title} case study`}>
                 Case study
               </a>
               <a className="inline-link" href={project.repository} aria-label={`${project.title} repository on GitHub`}>

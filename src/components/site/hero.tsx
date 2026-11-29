@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-url";
 import { profile } from "@/content/profile";
 import { HeroArtwork } from "./hero-artwork";
 
@@ -19,8 +20,8 @@ export function Hero() {
           </div>
         </div>
         <ul className="hero-leads" role="list" aria-label="Start with these projects">
-          <li><a className="inline-link" href="/work/aris/">Start with ARIS</a></li>
-          <li><a className="inline-link" href="/work/orbit/">Explore ORBIT</a></li>
+          <li><a className="inline-link" href={sitePath("/work/aris/")}>Start with ARIS</a></li>
+          <li><a className="inline-link" href={sitePath("/work/orbit/")}>Explore ORBIT</a></li>
           <li><a className="inline-link" href="#aisle-test">Try the A* route</a></li>
         </ul>
       </div>

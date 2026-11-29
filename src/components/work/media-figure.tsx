@@ -1,4 +1,5 @@
 import type { ProjectCapture } from "@/content/projects";
+import { sitePath } from "@/lib/site-url";
 import "./media-figure.css";
 
 export function MediaFigure({ capture, projectTitle, sizes }: {
@@ -11,11 +12,11 @@ export function MediaFigure({ capture, projectTitle, sizes }: {
       <picture className="project-capture">
         <source
           type="image/webp"
-          srcSet={[...capture.variants, capture].map(({ path, width }) => `${path} ${width}w`).join(", ")}
+          srcSet={[...capture.variants, capture].map(({ path, width }) => `${sitePath(path)} ${width}w`).join(", ")}
           sizes={`auto, ${sizes}`}
         />
         <img
-          src={capture.path}
+          src={sitePath(capture.path)}
           alt={capture.alt}
           width={capture.width}
           height={capture.height}

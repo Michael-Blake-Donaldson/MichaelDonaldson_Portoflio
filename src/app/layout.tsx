@@ -5,11 +5,11 @@ import "./globals.css";
 import "./editorial.css";
 import { Footer } from "@/components/site/footer";
 import { Navigation } from "@/components/site/navigation";
-import { siteOrigin } from "@/content/profile";
+import { siteOrigin, sitePath } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  icons: { icon: { url: "/favicon.ico", type: "image/x-icon", sizes: "32x32 48x48" } },
+  icons: { icon: { url: sitePath("/favicon.ico"), type: "image/x-icon", sizes: "32x32 48x48" } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

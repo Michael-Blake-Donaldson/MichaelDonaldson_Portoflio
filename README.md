@@ -4,6 +4,8 @@
 
 Michael Blake Donaldson’s software engineering portfolio. The Phase 1 checkout inspection found one empty tracked file, `initial`, at `158948e`. The site now includes the homepage, four project showcases and case studies, About, Archive, Contact, and five interactive Playground studies.
 
+[Visit the portfolio on GitHub Pages](https://michael-blake-donaldson.github.io/MichaelDonaldson_Portoflio/)
+
 ## Local development
 
 Use Node 24 and npm. Run `npm ci` followed by `npm run dev` for a local development server. `npm run build` writes the static export to `out/`. Run `npm run preview` to serve a built export locally on port 4173.
@@ -18,7 +20,7 @@ npm test
 
 The Node test runner checks the deterministic Playground models. Playwright serves the export automatically and checks desktop Chromium and a 320px mobile Chromium viewport. It covers keyboard navigation, accessibility via axe, reduced motion, responsive project capture loading, source links, and core content with JavaScript disabled.
 
-The release workflow also checks Firefox and WebKit, validates the enforcing security headers, audits dependencies, and archives the verified static export. The [deployment guide](docs/deployment.md) covers the hosting configuration, local performance measurements, and rollback.
+The release workflow checks Firefox and WebKit, validates the static export and browser security policy, audits dependencies, and publishes a verified GitHub Pages build from `main`. The [deployment guide](docs/deployment.md) covers the URL configuration, résumé asset, and rollback.
 
 ## Experience and design system
 
@@ -126,11 +128,11 @@ Complete these phases in order. Verify and review each phase before starting the
 | 5 | **Polish how the site travels.** Design a poster-style social preview image. Add canonical URLs, social metadata, a favicon, robots directives, and a sitemap. Audit links across the entire site, then merge the passing release branch into `main`. | Verify live metadata and asset URLs, check how the share card renders, and confirm that links, fragments, redirects, and downloads reach their intended destinations. Verify CI and the merged default branch after the merge. |
 | 6 | **Publish the approved résumé and review the portfolio.** The résumé leads with software engineering experience and links to four case studies. The homepage adds a project index and an A* route comparison generated from the same model as the Playground. | Validate selectable PDF text, reading order, and links. Verify the PDF downloads from Home, About, and Contact. Check navigation at intermediate widths, keyboard and reduced-motion controls, and the route comparison with JavaScript disabled. |
 
-Page metadata and the sitemap share the production origin defined in `src/content/profile.ts`. The social preview uses a 1200 × 630 PNG with the homepage typography and poster colors. The favicon uses the same visual identity at browser-tab size. If the public domain changes, update the production origin and verify the exported canonical URLs, sitemap, and absolute social image URL against the new domain.
+Page metadata, internal routes, and the sitemap use the deployment URL configured by `MBD_SITE_URL`. The social preview uses a 1200 × 630 PNG with the homepage typography and poster colors. The favicon uses the same visual identity at browser-tab size.
 
-The Sites deployment keeps the approved résumé at its existing production URL. Static hosts that apply the generated `_headers` file also send the HTTP security headers. Sites serves the per-page CSP from the HTML document. Host support for HTTP response headers is required to enforce framing and Permissions-Policy directives.
+GitHub Pages serves the résumé at `/MichaelDonaldson_TechResume.pdf` under the portfolio’s repository path. The workflow verifies the PDF before packaging it. The site uses a per-page CSP in the HTML document. Host support for custom HTTP response headers is required to apply the generated framing and Permissions-Policy directives.
 
-Internal anchors use ordinary document navigation. Sites serves the exported HTML for each page, while the Playground still loads its interactive modules on demand. This avoids the React Server Component segment-prefetch requests observed returning 404 on the static host.
+Internal anchors request the exported HTML for each page, and the Playground loads its interactive modules on demand. This avoids extra React Server Component requests on static hosts.
 
 The responsive checks cover narrow phones, landscape, tablet, and wide desktop layouts, plus enlarged text and user-defined text spacing. The ARIS grid has a single tab stop and supports directional keyboard movement. The homepage route comparison announces changes when scripts are available and remains operable without them. Forced-colors styles distinguish route and orbit markers using the system palette.
 

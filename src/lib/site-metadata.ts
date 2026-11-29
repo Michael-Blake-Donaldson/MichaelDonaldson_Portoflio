@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { siteOrigin } from "@/content/profile";
+import { absoluteSiteUrl } from "./site-url";
 
 const shareImage = {
-  url: `${siteOrigin}/social/mbd-works.png`,
+  url: absoluteSiteUrl("/social/mbd-works.png"),
   width: 1200,
   height: 630,
   alt: "MBD / WORKS poster with Good software. Loud ideas. and Michael Blake Donaldson.",
 };
 
 export function pageMetadata(title: string, description: string, path: `/${string}`): Metadata {
-  const url = new URL(path, siteOrigin).href;
+  const url = absoluteSiteUrl(path);
   return {
     title,
     description,

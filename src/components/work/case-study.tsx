@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-url";
 import type { CaseStudyContent, Source } from "@/content/case-studies";
 import type { Project } from "@/content/projects";
 import { MediaFigure } from "./media-figure";
@@ -41,7 +42,7 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
     <article className="case-study" data-project={project.slug}>
       <header className="case-hero">
         <div className="shell">
-          <a className="inline-link" href="/#work">Selected work</a>
+          <a className="inline-link" href={sitePath("/#work")}>Selected work</a>
           <h1>{project.title}</h1>
           <p className="case-subtitle">{project.subtitle}</p>
           <a className="inline-link" href={project.repository}>Repository on GitHub</a>
@@ -82,8 +83,8 @@ export function CaseStudy({ project, study }: { project: Project; study: CaseStu
           </section>
         ))}
         <div className="editorial-actions">
-          <a className="button" href="/#work">Back to selected work</a>
-          <a className="inline-link" href={`/playground/#${project.playgroundDemo}-demo`}>
+          <a className="button" href={sitePath("/#work")}>Back to selected work</a>
+          <a className="inline-link" href={sitePath(`/playground/#${project.playgroundDemo}-demo`)}>
             Try the Playground demo
           </a>
         </div>

@@ -1,3 +1,4 @@
+import { sitePath } from "@/lib/site-url";
 import { cellName, gridHeight, gridWidth, routePresets } from "@/features/playground/presets";
 import { planRoute } from "@/features/playground/route-model";
 import { AisleToggle } from "./aisle-toggle";
@@ -64,7 +65,7 @@ export function RouteIllustration() {
       <AisleToggle openResult={openAisle.summary} sealedResult={sealedAisle.summary} />
       <AisleMap example={openAisle} className="aisle-open" />
       <AisleMap example={sealedAisle} className="aisle-sealed" />
-      <a className="inline-link" href="/playground/#aris-demo">Open the full route planner</a>
+      <a className="inline-link" href={sitePath("/playground/#aris-demo")}>Open the full route planner</a>
     </section>
   );
 }

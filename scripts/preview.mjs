@@ -2,6 +2,7 @@ import { createReadStream } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, relative, resolve, sep } from "node:path";
+import { siteBasePath } from "../src/lib/site-url.ts";
 
 const root = resolve("out");
 const port = Number(process.env.PORT ?? 4173);
@@ -42,7 +43,16 @@ createServer(async (request, response) => {
   let file;
   let status = 200;
   try {
-    const path = decodeURIComponent(new URL(request.url ?? "/", "http://localhost").pathname);
+    const url = new URL(request.url ?? "/", "http://localhost");
+    if (siteBasePath && url.pathname === siteBasePath) {
+      response.writeHead(308, { Location: siteBasePath + "/" + url.search }).end();
+      return;
+    }
+    if (!url.pathname.startsWith(siteBasePath + "/")) {
+      response.writeHead(404).end("Not found");
+      return;
+    }
+    const path = decodeURIComponent(url.pathname.slice(siteBasePath.length));
     file = resolve(root, `.${path}`);
     if (file === resolve(root, "_headers") || (file !== root && !file.startsWith(root + sep))) {
       response.writeHead(404).end("Not found");
@@ -75,4 +85,4 @@ createServer(async (request, response) => {
   }
 
   createReadStream(file).on("error", () => response.destroy()).pipe(response);
-}).listen(port, "127.0.0.1", () => console.log(`Local: http://127.0.0.1:${port}/`));
+}).listen(port, "127.0.0.1", () => console.log(`Local: http://127.0.0.1:${port}${siteBasePath}/`));
