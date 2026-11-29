@@ -10,8 +10,11 @@ export default function SquadGame() {
   const [result, setResult] = useState<ReturnType<typeof scoreSquad>>(null);
 
   function toggle(index: number) {
-    if (!selection.includes(index) && selection.length === 3) return;
-    setSelection(selection.includes(index) ? selection.filter((item) => item !== index) : [...selection, index]);
+    setSelection((current) => {
+      if (current.includes(index)) return current.filter((item) => item !== index);
+      if (current.length === 3) return current;
+      return [...current, index];
+    });
     setResult(null);
   }
 

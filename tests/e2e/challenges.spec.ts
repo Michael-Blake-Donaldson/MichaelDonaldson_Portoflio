@@ -23,7 +23,9 @@ test("presents five Playground studies and completes a squad draft with the keyb
   await expect(squad.getByRole("checkbox")).toHaveCount(0);
   await squad.getByRole("button", { name: "Launch squad draft" }).press("Enter");
   for (const name of [/^Mira/, /^Jules/, /^Vale/]) {
-    await squad.getByRole("checkbox", { name }).press("Space");
+    const player = squad.getByRole("checkbox", { name });
+    await player.press("Space");
+    await expect(player).toBeChecked();
   }
   await squad.getByRole("button", { name: "Score squad" }).press("Enter");
   await expect(squad.getByRole("status")).toContainText("99 points; best possible 99");
