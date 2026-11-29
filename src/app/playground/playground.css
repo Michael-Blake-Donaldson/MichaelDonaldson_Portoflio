@@ -176,7 +176,13 @@
 }
 
 .route-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; }
-.route-row [role="gridcell"] { min-width: 0; }
+.route-row [role="gridcell"] {
+  position: relative;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.75rem, 1.6vw, 1.125rem);
+  font-weight: 740;
+}
 
 .route-cell {
   position: relative;
@@ -187,24 +193,25 @@
   aspect-ratio: 1;
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: clamp(0.75rem, 1.6vw, 1.125rem);
-  font-weight: 740;
   cursor: pointer;
 }
 
 .route-cell:not([aria-disabled="true"]):hover { box-shadow: inset 0 0 0 3px var(--color-cobalt); }
 .route-cell-marker {
   position: absolute;
+  z-index: 2;
   inset-block-start: 0.1em;
   inset-inline-end: 0.25em;
+  color: var(--color-ink);
   font-size: 0.7em;
   line-height: 1;
+  pointer-events: none;
 }
 .route-cell[data-route] { background: var(--color-lemon); }
 .route-cell[data-endpoint] { background: var(--color-cobalt); color: var(--color-paper); cursor: default; }
 .route-cell[data-blocked] { background: var(--color-ink); color: var(--color-paper); border: 1px solid var(--color-paper); }
 .route-cell[aria-current="step"] { background: var(--color-coral); color: var(--color-ink); outline: 2px dashed var(--color-ink); outline-offset: -5px; }
+.route-cell:is([data-endpoint], [data-blocked]):not([aria-current]) + .route-cell-marker { color: var(--color-paper); }
 .route-cell:focus-visible { z-index: 1; outline: 2px solid var(--color-ink); outline-offset: 2px; box-shadow: 0 0 0 3px var(--color-paper); }
 
 .orbit-telemetry {

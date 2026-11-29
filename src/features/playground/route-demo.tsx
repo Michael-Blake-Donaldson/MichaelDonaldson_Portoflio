@@ -163,8 +163,8 @@ export default function RouteDemo() {
                         }}
                       >
                         <span>{cellName(cell)}</span>
-                        {mark && <span className="route-cell-marker" aria-hidden="true">{mark}</span>}
                       </button>
+                      {mark && <span className="route-cell-marker" aria-hidden="true">{mark}</span>}
                       {endpoint && <span id={descriptionId} hidden>{description}</span>}
                     </div>
                   );
